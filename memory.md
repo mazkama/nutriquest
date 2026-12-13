@@ -107,6 +107,10 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 - [x] Sisa Supabase dihapus atas permintaan pemilik: `supabase/`, `src/lib/supabase/`, `docs/SUPABASE_SETUP.md`, dan dependensi `@supabase/*`. Database `.data/` tidak disentuh (4 akun, 2 peserta, 14 bahan aktif). Typecheck, lint, tes, dan build lulus.
 - [ ] Sebelum online: ganti kata sandi demo, HTTPS + `NUTRIQUEST_APP_URL`, backup terjadwal, dan pembatas login di proxy.
 
+## Repo GitHub (13 Des 2026)
+
+- [x] Folder proyek sekarang repo git (branch `main`) dengan remote `git@github.com:mazkama/nutriquest.git` (lewat SSH, karena HTTPS meminta login). Commit awal `472822c` berisi 128 file (tanpa co-author Claude, atas permintaan pemilik). `.data/`, `.env*`, `node_modules`, `.next`, dan backup tidak ikut.
+
 ## Saat dilanjutkan
 
 - [ ] Cek tampilan `/`, `/panduan`, `/login` (dua tab), `/facilitator` (Buat Kode), `/hasil` di HP dan desktop. Server berjalan di port 3000.
