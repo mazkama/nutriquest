@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export default function NotFoundPage() {
   return (
-    <main className="min-h-screen bg-[#FFF9ED] flex items-center justify-center p-4">
+    <main className="min-h-screen bg-[#F4F6F3] flex items-center justify-center p-4">
       <Card className="max-w-md w-full text-center">
         <CardContent className="p-8 space-y-4">
           <p className="text-4xl">🍽️</p>

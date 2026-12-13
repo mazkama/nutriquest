@@ -177,7 +177,7 @@ export function AdminEducationFoodPanel({ catalog }: { catalog: Catalog }) {
     {TABS.map((item) => (
       <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} onClick={() => setTab(item.id)}
         className={`cursor-pointer rounded-2xl border-2 px-4 py-2 text-sm font-extrabold ${tab === item.id
-          ? "border-[#55A66F] bg-[#55A66F] text-white" : "border-[#DCE6D5] bg-white text-[#5A6D60] hover:border-[#55A66F]"}`}>
+          ? "border-[#55A66F] bg-[#2F7A48] text-white" : "border-[#DCE6D5] bg-white text-[#5A6D60] hover:border-[#55A66F]"}`}>
         {item.label}
       </button>
     ))}

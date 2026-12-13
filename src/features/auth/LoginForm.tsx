@@ -67,7 +67,7 @@ export function LoginForm({ redirectTo, status }: {
 
 
   return (
-    <main className="min-h-screen bg-[#FFF9ED] flex flex-col items-center justify-center px-4 py-8">
+    <main className="min-h-screen bg-[#F4F6F3] flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-md space-y-5">
         <Link
           href="/"
@@ -98,7 +98,7 @@ export function LoginForm({ redirectTo, status }: {
               />
             ) : null}
 
-            <div role="tablist" className="grid grid-cols-2 gap-2 rounded-2xl bg-[#FFF9ED] p-1">
+            <div role="tablist" className="grid grid-cols-2 gap-2 rounded-2xl bg-[#F4F6F3] p-1">
               {([
                 ["participant", "Peserta", KeyRound],
                 ["staff", "Fasilitator / Admin", UserCog],
@@ -106,7 +106,7 @@ export function LoginForm({ redirectTo, status }: {
                 <button key={value} type="button" role="tab" aria-selected={mode === value}
                   onClick={() => { setMode(value); setFeedback(null); }}
                   className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-sm font-extrabold transition-colors ${
-                    mode === value ? "bg-[#55A66F] text-white" : "text-[#5A6D60] hover:bg-white"}`}>
+                    mode === value ? "bg-[#2F7A48] text-white" : "text-[#5A6D60] hover:bg-white"}`}>
                   <Icon className="h-4 w-4" />{label}
                 </button>
               ))}
@@ -154,7 +154,7 @@ export function LoginForm({ redirectTo, status }: {
                   </label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-bold text-[#55A66F] hover:underline"
+                    className="text-xs font-bold text-[#2F7A48] hover:underline"
                   >
                     Lupa kata sandi?
                   </Link>

@@ -64,7 +64,7 @@ export function EducationLibrary({ articles }: { articles: EducationalArticle[] 
             onClick={() => setSelectedCategory("all")}
             className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-extrabold border transition-colors cursor-pointer ${
               selectedCategory === "all"
-                ? "border-[#55A66F] bg-[#55A66F] text-white"
+                ? "border-[#55A66F] bg-[#2F7A48] text-white"
                 : "border-[#DCE6D5] bg-white text-[#5A6D60] hover:border-[#55A66F]"
             }`}
           >
@@ -77,7 +77,7 @@ export function EducationLibrary({ articles }: { articles: EducationalArticle[] 
               onClick={() => setSelectedCategory(cat)}
               className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-extrabold border transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? "border-[#55A66F] bg-[#55A66F] text-white"
+                  ? "border-[#55A66F] bg-[#2F7A48] text-white"
                   : "border-[#DCE6D5] bg-white text-[#5A6D60] hover:border-[#55A66F]"
               }`}
             >
@@ -118,13 +118,13 @@ export function EducationLibrary({ articles }: { articles: EducationalArticle[] 
                       {article.readTimeMinutes} mnt baca
                     </span>
                   </div>
-                  <CardTitle className="pt-2 group-hover:text-[#55A66F]">
+                  <CardTitle className="pt-2 group-hover:text-[#2F7A48]">
                     {article.title}
                   </CardTitle>
                   <CardDescription>{article.summary}</CardDescription>
                 </CardHeader>
-                <CardContent className="flex items-center justify-between text-xs font-extrabold text-[#55A66F]">
-                  <span className="text-[#8A9C90]">
+                <CardContent className="flex items-center justify-between text-xs font-extrabold text-[#2F7A48]">
+                  <span className="text-[#687A6E]">
                     Terbit {article.publishedAt ? formatDateID(article.publishedAt) : ""}
                   </span>
                   <span className="inline-flex items-center gap-1">

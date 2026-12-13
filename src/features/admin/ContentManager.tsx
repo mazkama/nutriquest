@@ -84,7 +84,7 @@ export function ContentManager<T>({
           <div className="space-y-2">
             <div className="flex gap-2">
               <div className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9C90]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#687A6E]" />
                 <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari..." className="pl-9" aria-label={`Cari ${title}`} />
               </div>
               <Tip text={`Buat ${title.toLowerCase()} baru. Isi formulir di sebelahnya lalu simpan.`}>
@@ -93,10 +93,10 @@ export function ContentManager<T>({
                 </Button>
               </Tip>
             </div>
-            <p className="text-xs font-bold text-[#8A9C90]">{visible.length} dari {items.length} item</p>
+            <p className="text-xs font-bold text-[#687A6E]">{visible.length} dari {items.length} item</p>
             <ul className="max-h-[60vh] space-y-1.5 overflow-y-auto pr-1">
               {visible.length === 0 ? (
-                <li className="rounded-2xl border-2 border-dashed border-[#E9EFE0] p-4 text-center text-sm font-semibold text-[#8A9C90]">
+                <li className="rounded-2xl border-2 border-dashed border-[#E9EFE0] p-4 text-center text-sm font-semibold text-[#687A6E]">
                   {items.length ? "Tidak ada yang cocok dengan pencarian." : "Belum ada data. Klik Tambah untuk membuat."}
                 </li>
               ) : visible.map((item) => {
@@ -132,7 +132,7 @@ export function ContentManager<T>({
                           // Native title tooltip: a custom bubble would be clipped by the scrolling list.
                           <button type="button" aria-label={`Hapus ${getTitle(item)}`} onClick={() => setConfirming(id)}
                             title="Hapus item ini. Jika sudah dipakai peserta, item hanya dinonaktifkan."
-                            className="mr-1.5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-[#8A9C90] hover:bg-[#F7C8C8]/50 hover:text-[#B93838]">
+                            className="mr-1.5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-[#687A6E] hover:bg-[#F7C8C8]/50 hover:text-[#B93838]">
                             <Trash2 className="h-4 w-4" />
                           </button>
                         ) : null}
@@ -146,7 +146,7 @@ export function ContentManager<T>({
 
           {/* Editor */}
           <div ref={editorRef} className="scroll-mt-20 rounded-2xl border-2 border-[#E9EFE0] bg-[#FAFBF8] p-3 sm:p-4">
-            <p className="mb-3 truncate text-xs font-black uppercase tracking-wider text-[#8A9C90]">
+            <p className="mb-3 truncate text-xs font-black uppercase tracking-wider text-[#687A6E]">
               {selected ? `Ubah: ${getTitle(selected)}` : `${addLabel} baru`}
             </p>
             {children}

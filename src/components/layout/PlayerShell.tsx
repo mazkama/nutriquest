@@ -17,6 +17,7 @@ import { logoutAction } from "@/features/auth/actions";
 import type { getPlayerProgressSnapshotAction } from "@/features/game/actions";
 import type { AssessmentSummary } from "@/types";
 import { cn } from "@/lib/utils";
+import { LoadingScreen } from "@/components/ui/loading";
 import { NutriLogo } from "@/components/illustrations/NutriIllustrations";
 import { StaffShell } from "./StaffShell";
 import { Tip } from "@/components/help/Tip";
@@ -58,7 +59,7 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
   }, [snapshot, preTest, postTest]);
 
   if (!ready) {
-    return <main className="grid min-h-screen place-items-center" aria-busy="true">Memuat NutriQuest…</main>;
+    return <LoadingScreen />;
   }
 
   // Admin and facilitator get the sidebar/bottom-nav staff layout.
@@ -67,9 +68,9 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
   const nav = PLAYER_NAV;
 
   return (
-    <div className="min-h-screen bg-[#FFF9ED] pb-24 lg:pb-10">
+    <div className="min-h-screen bg-[#F4F6F3] pb-24 lg:pb-10">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b-2 border-[#E9EFE0] bg-[#FFF9ED]/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b-2 border-[#E9EFE0] bg-[#F4F6F3]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6">
           <Link href="/dashboard" className="flex min-w-0 shrink items-center gap-2">
             <NutriLogo className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
@@ -77,7 +78,7 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
               <span className="block truncate text-base sm:text-lg font-black text-[#26352B]">
                 NutriQuest
               </span>
-              <span className="hidden truncate text-xs font-bold text-[#55A66F] sm:block">
+              <span className="hidden truncate text-xs font-bold text-[#2F7A48] sm:block">
                 Petualangan Piring Sehat
               </span>
             </div>
@@ -97,7 +98,7 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
                   className={cn(
                     "inline-flex items-center gap-2 whitespace-nowrap rounded-2xl px-3 py-2.5 text-sm font-extrabold transition-colors xl:px-4",
                     active
-                      ? "bg-[#55A66F] text-white"
+                      ? "bg-[#2F7A48] text-white"
                       : "text-[#5A6D60] hover:bg-[#A8D5A2]/30 hover:text-[#26352B]"
                   )}
                 >
@@ -121,7 +122,7 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
             )}
             <Tip text="Buka panduan cepat untuk halaman ini." side="bottom">
               <button type="button" onClick={openQuickGuide} aria-label="Bantuan halaman ini"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-[#FFD166] bg-white text-[#8A6A00]">
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-[#A8D5A2] bg-white text-[#2F7A48] transition-colors hover:bg-[#EAF3E7]">
                 <LifeBuoy className="h-4 w-4" />
               </button>
             </Tip>
@@ -164,8 +165,8 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
                 className={cn(
                   "flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[11px] font-extrabold transition-colors",
                   active
-                    ? "bg-[#55A66F] text-white"
-                    : "text-[#5A6D60] hover:bg-[#FFF9ED]"
+                    ? "bg-[#2F7A48] text-white"
+                    : "text-[#5A6D60] hover:bg-[#F4F6F3]"
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" />

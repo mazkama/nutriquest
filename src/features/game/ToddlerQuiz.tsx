@@ -175,7 +175,7 @@ export function ToddlerQuiz({ questions }: {
                     Profil Balita Fiktif • Skenario {currentIndex + 1}
                   </Badge>
                   <CardTitle>{scenario.childName}</CardTitle>
-                  <p className="text-sm font-bold text-[#55A66F]">
+                  <p className="text-sm font-bold text-[#2F7A48]">
                     {scenario.ageLabel}
                   </p>
                 </div>
@@ -191,7 +191,7 @@ export function ToddlerQuiz({ questions }: {
 
               <div className="rounded-2xl bg-white p-3.5 border border-[#E9EFE0]">
                 <p className="flex items-center gap-1.5 font-extrabold text-[#1F5330]">
-                  <Heart className="h-4 w-4 text-[#55A66F]" />
+                  <Heart className="h-4 w-4 text-[#2F7A48]" />
                   Makanan Favorit
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -244,7 +244,7 @@ export function ToddlerQuiz({ questions }: {
                 {scenario.options.map((option, idx) => {
                   const isSelected = selectedOptionId === option.id;
                   let style =
-                    "border-[#DCE6D5] bg-white hover:border-[#55A66F] hover:bg-[#FFF9ED]";
+                    "border-[#DCE6D5] bg-white hover:border-[#55A66F] hover:bg-[#F4F6F3]";
 
                   if (isSubmitted) {
                     if (option.id === review?.correctOptionId) {
@@ -264,7 +264,7 @@ export function ToddlerQuiz({ questions }: {
                       onClick={() => setSelectedOptionId(option.id)}
                       className={`flex w-full items-start gap-3 rounded-2xl border-2 p-4 text-left transition-all cursor-pointer disabled:cursor-default ${style}`}
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF9ED] border border-[#DCE6D5] text-sm font-black text-[#26352B]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F4F6F3] border border-[#DCE6D5] text-sm font-black text-[#26352B]">
                         {String.fromCharCode(65 + idx)}
                       </span>
                       <span className="text-sm sm:text-base font-bold text-[#26352B]">

@@ -43,7 +43,7 @@ function StaffAccountForm({ created }: { created: () => void }) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-1.5"><UserPlus className="h-5 w-5 text-[#55A66F]" />Buat akun staf
+        <CardTitle className="flex items-center gap-1.5"><UserPlus className="h-5 w-5 text-[#2F7A48]" />Buat akun staf
           <HelpTip text="Akun untuk fasilitator atau admin baru. Mereka masuk lewat tab Fasilitator / Admin dengan email dan kata sandi ini." />
         </CardTitle>
       </CardHeader>
@@ -187,7 +187,7 @@ export function AdminAccountsPanel({ initialUsers, participants, currentUserId }
             <div className="space-y-2">
               <div className="flex gap-2">
                 <div className="relative min-w-0 flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9C90]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#687A6E]" />
                   <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari nama, email, kode..." className="pl-9" />
                 </div>
                 <Select aria-label="Filter peran" className="w-28 shrink-0" value={roleFilter} onChange={(event) => setRoleFilter(event.target.value as "all" | UserRole)}>
@@ -208,7 +208,7 @@ export function AdminAccountsPanel({ initialUsers, participants, currentUserId }
                     </button>
                   </li>
                 ))}
-                {visible.length === 0 ? <li className="p-4 text-center text-sm font-semibold text-[#8A9C90]">Tidak ada akun yang cocok.</li> : null}
+                {visible.length === 0 ? <li className="p-4 text-center text-sm font-semibold text-[#687A6E]">Tidak ada akun yang cocok.</li> : null}
               </ul>
             </div>
             <div className="rounded-2xl border-2 border-[#E9EFE0] bg-[#FAFBF8] p-4">
@@ -216,7 +216,7 @@ export function AdminAccountsPanel({ initialUsers, participants, currentUserId }
                 <AccountEditor key={selected.id} account={selected} isSelf={selected.id === currentUserId}
                   changed={() => void refresh()}
                   removed={() => { setSelectedId(""); void refresh(); }} />
-              ) : <p className="text-sm font-semibold text-[#8A9C90]">Pilih akun di daftar.</p>}
+              ) : <p className="text-sm font-semibold text-[#687A6E]">Pilih akun di daftar.</p>}
             </div>
           </div>
         </CardContent>

@@ -16,7 +16,7 @@ export default async function PostTestLayout({ children }: { children: React.Rea
   return (
     <Card className="mx-auto max-w-xl">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Lock className="h-5 w-5 text-[#FFA94D]" />Post-Test Belum Terbuka</CardTitle>
+        <CardTitle className="flex items-center gap-2"><Lock className="h-5 w-5 text-[#C2410C]" />Post-Test Belum Terbuka</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="font-semibold text-[#5A6D60]">{next.text} Post-test dikerjakan satu kali di akhir petualangan.</p>

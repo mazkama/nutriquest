@@ -160,7 +160,7 @@ export default function FacilitatorDashboardPage() {
               <tbody className="divide-y divide-[#E9EFE0] font-semibold">
                 {filtered.map((p) => (
                   <tr key={p.id}>
-                    <td className="py-3.5 pr-3 font-extrabold text-[#55A66F]">
+                    <td className="py-3.5 pr-3 font-extrabold text-[#2F7A48]">
                       {p.participantCode}
                     </td>
                     <td className="py-3.5 pr-3 font-extrabold text-[#26352B]">

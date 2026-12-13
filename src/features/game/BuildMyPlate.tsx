@@ -115,7 +115,7 @@ function PlateDropArea({
           {plateItems.map((item) => (
             <div
               key={item.id}
-              className="animate-pop-in flex items-center gap-1.5 rounded-2xl border-2 border-[#A8D5A2] bg-[#FFF9ED] px-3 py-1.5 shadow-sm"
+              className="animate-pop-in flex items-center gap-1.5 rounded-2xl border-2 border-[#A8D5A2] bg-[#F4F6F3] px-3 py-1.5 shadow-sm"
             >
               <FoodIllustration
                 foodKey={item.illustrationKey}
@@ -325,7 +325,7 @@ export function BuildMyPlate({ foods, activeRule }: { foods: FoodItem[]; activeR
             <CardHeader>
               <CardTitle>Pilih Bahan Makanan</CardTitle>
               <CardDescription className="flex items-center gap-1.5">
-                <Info className="h-4 w-4 text-[#55A66F]" />
+                <Info className="h-4 w-4 text-[#2F7A48]" />
                 Tarik ke piring atau ketuk tombol + pada bahan yang diinginkan.
               </CardDescription>
             </CardHeader>

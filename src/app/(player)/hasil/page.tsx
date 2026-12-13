@@ -28,13 +28,13 @@ export default function ResultPage() {
     return (
       <Card className="mx-auto max-w-xl">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Lock className="h-5 w-5 text-[#FFA94D]" />Hasil Akhir Belum Tersedia</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Lock className="h-5 w-5 text-[#C2410C]" />Hasil Akhir Belum Tersedia</CardTitle>
           <CardDescription>Hasil akhir muncul setelah seluruh tahapan selesai.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <ol className="list-decimal space-y-1 pl-5 text-sm font-bold text-[#5A6D60]">
-            <li className={preTest ? "text-[#55A66F]" : ""}>Pre-test {preTest ? "✓" : ""}</li>
-            <li className={completed === levels.length ? "text-[#55A66F]" : ""}>Lima level petualangan ({completed}/{levels.length})</li>
+            <li className={preTest ? "text-[#2F7A48]" : ""}>Pre-test {preTest ? "✓" : ""}</li>
+            <li className={completed === levels.length ? "text-[#2F7A48]" : ""}>Lima level petualangan ({completed}/{levels.length})</li>
             <li>Post-test</li>
           </ol>
           <Link href="/dashboard" className={buttonVariants({ variant: "primary" })}>Kembali ke Beranda</Link>
@@ -67,12 +67,12 @@ export default function ResultPage() {
         <Card>
           <CardHeader className="pb-2"><CardDescription className="font-bold">Pre-Test → Post-Test</CardDescription></CardHeader>
           <CardContent className="text-3xl font-black text-[#26352B]">
-            {preTest ? `${preTest.totalScore}%` : "—"} → <span className="text-[#55A66F]">{postTest.totalScore}%</span>
+            {preTest ? `${preTest.totalScore}%` : "—"} → <span className="text-[#2F7A48]">{postTest.totalScore}%</span>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardDescription className="font-bold">Selisih Nilai</CardDescription></CardHeader>
-          <CardContent className="text-3xl font-black text-[#FFA94D]">
+          <CardContent className="text-3xl font-black text-[#C2410C]">
             {difference === null ? "—" : `${difference >= 0 ? "+" : ""}${difference} poin`}
           </CardContent>
         </Card>
@@ -82,7 +82,7 @@ export default function ResultPage() {
         <CardHeader><CardTitle>Lencana</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {badges.map((badge) => (
-            <div key={badge.code} className={`flex items-center gap-3 rounded-2xl border-2 p-3 ${badge.earned ? "border-[#FFD166] bg-[#FFF9ED]" : "border-[#E9EFE0] opacity-60"}`}>
+            <div key={badge.code} className={`flex items-center gap-3 rounded-2xl border-2 p-3 ${badge.earned ? "border-[#FFD166] bg-[#F4F6F3]" : "border-[#E9EFE0] opacity-60"}`}>
               <BadgeIllustration code={badge.code} earned={badge.earned} className="h-12 w-12" />
               <div>
                 <p className="text-sm font-extrabold text-[#26352B]">{badge.name}</p>

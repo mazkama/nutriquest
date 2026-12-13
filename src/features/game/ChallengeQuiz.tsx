@@ -177,7 +177,7 @@ export function ChallengeQuiz({ questions }: {
         <Card>
           <CardHeader>
             <div className="flex items-start gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-[#FFF9ED] border-2 border-[#FFD166] text-3xl">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-[#F4F6F3] border-2 border-[#FFD166] text-3xl">
                 {CHALLENGE_EMOJI[challenge.illustrationKey] ?? "💡"}
               </div>
               <div className="space-y-1.5">
@@ -193,8 +193,8 @@ export function ChallengeQuiz({ questions }: {
           </CardHeader>
 
           <CardContent className="space-y-5">
-            <div className="rounded-2xl border-2 border-[#E9EFE0] bg-[#FFF9ED] p-4">
-              <p className="flex items-center gap-2 text-sm font-extrabold text-[#55A66F]">
+            <div className="rounded-2xl border-2 border-[#E9EFE0] bg-[#F4F6F3] p-4">
+              <p className="flex items-center gap-2 text-sm font-extrabold text-[#2F7A48]">
                 <Lightbulb className="h-4 w-4" />
                 Situasi di Rumah:
               </p>
@@ -210,7 +210,7 @@ export function ChallengeQuiz({ questions }: {
               {challenge.options.map((option, idx) => {
                 const isSelected = selectedId === option.id;
                 let cls =
-                  "border-[#DCE6D5] bg-white hover:border-[#55A66F] hover:bg-[#FFF9ED]";
+                  "border-[#DCE6D5] bg-white hover:border-[#55A66F] hover:bg-[#F4F6F3]";
 
                 if (submitted) {
                   if (option.id === review?.correctOptionId) {
@@ -230,7 +230,7 @@ export function ChallengeQuiz({ questions }: {
                     onClick={() => setSelectedId(option.id)}
                     className={`flex w-full items-start gap-3 rounded-2xl border-2 p-4 text-left transition-all cursor-pointer disabled:cursor-default ${cls}`}
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF9ED] border border-[#DCE6D5] text-sm font-black">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F4F6F3] border border-[#DCE6D5] text-sm font-black">
                       {String.fromCharCode(65 + idx)}
                     </span>
                     <span className="text-sm sm:text-base font-bold text-[#26352B]">

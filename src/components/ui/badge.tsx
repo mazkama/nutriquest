@@ -11,7 +11,7 @@ const badgeVariants = cva(
         orange: "border-[#FFA94D] bg-[#FFA94D]/25 text-[#7B3B00]",
         yellow: "border-[#FFD166] bg-[#FFD166]/40 text-[#6E4B00]",
         pink: "border-[#F7C8C8] bg-[#F7C8C8]/50 text-[#7A2727]",
-        neutral: "border-[#DCE6D5] bg-[#FFF9ED] text-[#5A6D60]",
+        neutral: "border-[#DCE6D5] bg-[#F4F6F3] text-[#5A6D60]",
       },
     },
     defaultVariants: {

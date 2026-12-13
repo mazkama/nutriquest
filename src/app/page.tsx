@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function SplashPage() {
   return (
-    <main className="min-h-screen bg-[#FFF9ED] flex flex-col justify-between">
+    <main className="min-h-screen bg-[#F4F6F3] flex flex-col justify-between">
       {/* Header */}
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
         <div className="flex items-center gap-3">
@@ -18,7 +18,7 @@ export default function SplashPage() {
             <span className="block text-xl font-black tracking-tight text-[#26352B]">
               NutriQuest
             </span>
-            <span className="block text-xs font-bold text-[#55A66F]">
+            <span className="block text-xs font-bold text-[#2F7A48]">
               Petualangan Piring Sehat
             </span>
           </div>
@@ -42,7 +42,7 @@ export default function SplashPage() {
 
           <h1 className="text-4xl sm:text-5xl font-black leading-tight text-[#26352B]">
             Belajar Gizi Balita Jadi{" "}
-            <span className="text-[#55A66F]">Seru &amp; Praktis</span> Bersama
+            <span className="text-[#2F7A48]">Seru &amp; Praktis</span> Bersama
             NutriQuest!
           </h1>
 
@@ -114,7 +114,7 @@ export default function SplashPage() {
         <div className="flex justify-center lg:col-span-5">
           <div className="nq-card-soft relative w-full max-w-md p-6 text-center">
             <MotherAndToddlerIllustration className="animate-float-slow mx-auto w-full" />
-            <div className="mt-3 rounded-2xl bg-[#FFF9ED] px-4 py-3 border border-[#E9EFE0]">
+            <div className="mt-3 rounded-2xl bg-[#F4F6F3] px-4 py-3 border border-[#E9EFE0]">
               <p className="text-sm font-extrabold text-[#26352B]">
                 &ldquo;Piring seimbang hari ini, investasi tumbuh kembang esok hari!&rdquo;
               </p>
