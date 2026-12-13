@@ -111,6 +111,14 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 
 - [x] Folder proyek sekarang repo git (branch `main`) dengan remote `git@github.com:mazkama/nutriquest.git` (lewat SSH, karena HTTPS meminta login). Commit awal `472822c` berisi 128 file (tanpa co-author Claude, atas permintaan pemilik). `.data/`, `.env*`, `node_modules`, `.next`, dan backup tidak ikut.
 
+## Deploy dan CI/CD (13 Des 2026)
+
+- Server: VPS aaPanel. Aplikasi di port 2613 (127.0.0.1) di balik Cloudflare Tunnel ke `https://nutriquest.my.id`. Data di `/www/nutriquest-data` (database + `.env.production.local` + backups).
+- [x] `.github/workflows/ci-cd.yml`: job `verify` (typecheck, lint, tes, build) untuk PR dan push ke main. Job `deploy` hanya setelah merge ke main: SSH ke server (secret di environment `production`), lalu menjalankan `scripts/deploy.sh` dari clone `/www/wwwroot/nutriquest`.
+- [x] `scripts/deploy.sh`: backup DB, rilis baru di `/www/nutriquest/releases/<waktu>-<sha>`, `npm ci` + build, pm2 `nutriquest`, cek `/api/health`, rollback otomatis jika gagal, simpan 3 rilis. Diuji di laptop dengan pm2 tiruan: berhasil.
+- [ ] Pemilik: siapkan server (pm2, pindahkan env ke folder data, hentikan Node project aaPanel), isi secret SSH, aturan proteksi branch main, lalu PR `setup-cicd` sebagai uji pertama.
+- Catatan: GitHub tidak mengizinkan penulis PR meng-approve PR sendiri. Butuh akun kedua sebagai reviewer, atau jumlah approval 0.
+
 ## Saat dilanjutkan
 
 - [ ] Cek tampilan `/`, `/panduan`, `/login` (dua tab), `/facilitator` (Buat Kode), `/hasil` di HP dan desktop. Server berjalan di port 3000.
