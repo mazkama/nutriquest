@@ -55,4 +55,4 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" \
-            "bash -lc 'cd /www/nutriquest/repo && git fetch --quiet origin main && git reset --hard $DEPLOY_SHA && bash scripts/deploy.sh'"
+            "bash -lc 'cd /www/wwwroot/nutriquest && git fetch --quiet origin main && git reset --hard $DEPLOY_SHA && bash scripts/deploy.sh'"
