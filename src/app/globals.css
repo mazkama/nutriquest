@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #55a66f;
+  --color-primary-dark: #3f8a58;
+  --color-secondary: #a8d5a2;
+  --color-cream: #fff9ed;
+  --color-orange: #ffa94d;
+  --color-yellow: #ffd166;
+  --color-soft-pink: #f7c8c8;
+  --color-ink: #26352b;
+  --color-muted: #5a6d60;
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+}
+
+:root {
+  --bg-cream: #fff9ed;
+  --ink-primary: #26352b;
+  --brand-green: #55a66f;
+  --brand-green-soft: #a8d5a2;
+  --brand-orange: #ffa94d;
+  --brand-yellow: #ffd166;
+  --brand-pink: #f7c8c8;
+}
+
+html,
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  /* Long words, emails and codes wrap instead of pushing past their container. */
+  overflow-wrap: break-word;
+}
+
+/* Safety net: nothing may make the page scroll sideways on small screens.
+   `clip` (unlike `hidden`) keeps position: sticky working. */
+body {
+  overflow-x: clip;
+}
+
+.nq-card {
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  border: 2px solid #eef2e6;
+  box-shadow: 0 8px 24px -6px rgba(38, 53, 43, 0.08);
+}
+
+.nq-card-soft {
+  background-color: #fffdf7;
+  border-radius: 1.5rem;
+  border: 2px solid #e6eedb;
+  box-shadow: 0 6px 18px -6px rgba(85, 166, 111, 0.14);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.24s ease-out forwards;
+}
