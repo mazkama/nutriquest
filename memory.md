@@ -119,7 +119,7 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 - [ ] Pemilik: siapkan server (pm2, pindahkan env ke folder data, hentikan Node project aaPanel), isi secret SSH, aturan proteksi branch main, lalu PR `setup-cicd` sebagai uji pertama.
 - Catatan: GitHub tidak mengizinkan penulis PR meng-approve PR sendiri. Butuh akun kedua sebagai reviewer, atau jumlah approval 0.
 
-## Kontras warna (13 Des 2026, branch `perbaiki-kontras-warna`, belum di-push)
+## Kontras warna (13 Des 2026, branch `perbaiki-kontras-warna`, merged PR #3, sudah live)
 
 - Komplain customer: latar kuning membuat cepat lelah, dan elemen oranye kurang kontras.
 - [x] Latar `#FFF9ED` diganti `#F4F6F3` (43 tempat, plus globals dan manifest). Teks/ikon oranye `#FFA94D` diganti `#C2410C` (kontras 1.9 → 5.2). Teks abu `#8A9C90` diganti `#687A6E` (2.9 → 4.6). Teks hijau `#55A66F` diganti `#2F7A48` (3.0 → 5.3). Latar hijau dengan teks putih (tombol utama + 12 elemen) diganti `#2F7A48`. Tombol danger diganti `#C93B3B`. Panduan cepat dari kuning ke hijau muda.
@@ -134,3 +134,8 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 - [ ] Uji pendaftaran peserta, logout, kedaluwarsa sesi, dan pemulihan kata sandi. Ulangi build produksi setelah perubahan terakhir.
 - [ ] Uji perubahan konten dari admin hingga tampil di sisi peserta, progres lima misi, simpan menu, pre-test, post-test, penilaian fasilitator, serta isi ekspor laporan.
 - [ ] Cocokkan alur dan tampilan dengan rancangan MD dan PDF. Tinjau sisa data statis dan perbarui dokumentasi lama.
+
+## Peta petualangan /game (13 Des 2026, branch `peta-petualangan`)
+- Garis pendek antar kartu diganti jalur vertikal menyambung di kiri: hijau = sudah dilewati, putus-putus (`.nq-path-dashed`) = belum.
+- Node per misi: ✓ selesai, angka oranye berdenyut = misi berikutnya, 🔒 terkunci. Kartu tidak lagi zig-zag; badge "Lanjutkan di sini".
+- Dicek desktop 1366 + HP 375: tanpa overflow, console bersih; tsc + lint OK.

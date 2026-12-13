@@ -59,115 +59,77 @@ export default function GameMapPage() {
         </div>
       </div>
 
-      {/* Connected 5-level path */}
-      <div className="relative space-y-5">
+      {/* Adventure path: one continuous track with a node per mission */}
+      <ol className="relative space-y-4" aria-label="Jalur lima misi">
         {levels.map((level, idx) => {
-          const isEven = idx % 2 === 1;
+          const status = level.isCompleted ? "done" : level.isUnlocked ? "current" : "locked";
+          const isLast = idx === levels.length - 1;
           return (
-            <div key={level.id} className="relative">
-              {idx < levels.length - 1 ? (
-                <div
-                  aria-hidden="true"
-                  className="mx-auto my-1 hidden h-6 w-1 rounded-full bg-[#A8D5A2] md:block"
-                />
+            <li key={level.id} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5">
+              {!isLast ? (
+                <span aria-hidden="true"
+                  className={`absolute left-[1.375rem] top-12 -bottom-12 w-1 -translate-x-1/2 rounded-full sm:left-7 sm:top-14 sm:-bottom-14 ${
+                    status === "done" ? "bg-[#2F7A48]" : "nq-path-dashed"}`} />
               ) : null}
 
-              <Card
-                className={`transition-all ${
-                  level.isCompleted
-                    ? "border-[#55A66F] bg-white"
-                    : level.isUnlocked
-                    ? "border-[#FFA94D] bg-white"
-                    : "border-[#E9EFE0] bg-[#FAFBF8] opacity-80"
-                }`}
-              >
-                <CardContent
-                  className={`flex flex-col gap-5 p-5 sm:p-6 md:flex-row md:items-center md:justify-between ${
-                    isEven ? "md:flex-row-reverse" : ""
-                  }`}
-                >
-                  <div className="flex items-start gap-4 sm:items-center">
-                    <div
-                      className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl text-3xl shadow-inner ${
-                        level.isCompleted
-                          ? "bg-[#A8D5A2]/45"
-                          : level.isUnlocked
-                          ? "bg-[#FFD166]/45"
-                          : "bg-[#E9EFE0]"
-                      }`}
-                    >
-                      {level.isUnlocked ? LEVEL_EMOJIS[level.orderNumber] : "🔒"}
-                    </div>
+              <div className="relative z-10 flex justify-center pt-5 sm:pt-6">
+                {status === "current" ? (
+                  <span aria-hidden="true" className="absolute top-5 h-11 w-11 animate-ping rounded-full bg-[#FFA94D]/40 motion-reduce:animate-none sm:top-6 sm:h-14 sm:w-14" />
+                ) : null}
+                <span className={`relative flex h-11 w-11 items-center justify-center rounded-full border-4 text-base font-black shadow-sm sm:h-14 sm:w-14 sm:text-lg ${
+                  status === "done" ? "border-[#2F7A48] bg-[#2F7A48] text-white"
+                    : status === "current" ? "border-[#FFA94D] bg-white text-[#C2410C]"
+                    : "border-[#DCE6D5] bg-[#F4F6F3] text-[#687A6E]"}`}>
+                  {status === "done" ? <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6" />
+                    : status === "locked" ? <Lock className="h-4 w-4 sm:h-5 sm:w-5" />
+                    : level.orderNumber}
+                </span>
+              </div>
 
-                    <div className="space-y-1.5">
+              <Card className={`min-w-0 transition-shadow ${
+                status === "done" ? "border-[#A8D5A2] bg-white"
+                  : status === "current" ? "border-[#FFA94D] bg-white shadow-[0_10px_28px_-12px_rgba(194,65,12,0.35)]"
+                  : "border-[#E9EFE0] bg-white/60"}`}>
+                <CardContent className="flex flex-col gap-4 p-4 sm:p-6 md:flex-row md:items-center md:justify-between">
+                  <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl sm:h-16 sm:w-16 sm:text-3xl ${
+                      status === "done" ? "bg-[#A8D5A2]/40" : status === "current" ? "bg-[#FFD166]/40" : "bg-[#E9EFE0] grayscale"}`}>
+                      {LEVEL_EMOJIS[level.orderNumber]}
+                    </div>
+                    <div className="min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-extrabold uppercase tracking-wide text-[#2F7A48]">
-                          {level.subtitle}
-                        </span>
-                        {level.isCompleted ? (
-                          <Badge variant="green">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Selesai • Skor Terbaik: {level.bestScore}
-                          </Badge>
-                        ) : level.isUnlocked ? (
-                          <Badge variant="orange">Siap Dimainkan</Badge>
+                        <span className="text-xs font-extrabold uppercase tracking-wide text-[#2F7A48]">{level.subtitle}</span>
+                        {status === "done" ? (
+                          <Badge variant="green"><CheckCircle2 className="h-3.5 w-3.5" />Selesai • Skor {level.bestScore}</Badge>
+                        ) : status === "current" ? (
+                          <Badge variant="orange"><Sparkles className="h-3.5 w-3.5" />Lanjutkan di sini</Badge>
                         ) : (
-                          <Badge variant="neutral">
-                            <Lock className="h-3 w-3" />
-                            Terkunci
-                          </Badge>
+                          <Badge variant="neutral"><Lock className="h-3 w-3" />Terkunci</Badge>
                         )}
                       </div>
-
-                      <h2 className="text-xl font-black text-[#26352B]">
-                        {level.title}
-                      </h2>
-                      <p className="max-w-xl text-sm sm:text-base font-semibold text-[#5A6D60]">
-                        {level.description}
-                      </p>
+                      <h2 className={`text-lg font-black sm:text-xl ${status === "locked" ? "text-[#5A6D60]" : "text-[#26352B]"}`}>{level.title}</h2>
+                      <p className="max-w-xl text-sm font-semibold text-[#5A6D60] sm:text-base">{level.description}</p>
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-3">
+                  <div className="shrink-0">
                     {level.isUnlocked ? (
-                      <Link
-                        href={`/game/${level.slug}`}
-                        className={buttonVariants({
-                          variant: level.isCompleted ? "secondary" : "primary",
-                          size: "md",
-                          className: "w-full md:w-auto",
-                        })}
-                      >
-                        {level.isCompleted ? (
-                          <>
-                            <RotateCcw className="h-4 w-4" />
-                            Mainkan Ulang
-                          </>
-                        ) : (
-                          <>
-                            <Play className="h-4 w-4" />
-                            Mulai Level {level.orderNumber}
-                          </>
-                        )}
+                      <Link href={`/game/${level.slug}`}
+                        className={buttonVariants({ variant: status === "done" ? "secondary" : "primary", size: "md", className: "w-full md:w-auto" })}>
+                        {status === "done" ? (<><RotateCcw className="h-4 w-4" />Mainkan Ulang</>) : (<><Play className="h-4 w-4" />Mulai Misi {level.orderNumber}</>)}
                       </Link>
                     ) : (
-                      <Button
-                        disabled
-                        variant="outline"
-                        size="md"
-                        className="w-full md:w-auto"
-                      >
-                        <Lock className="h-4 w-4" />
-                        Selesaikan Level {level.orderNumber - 1}
+                      <Button disabled variant="outline" size="md" className="w-full md:w-auto">
+                        <Lock className="h-4 w-4" />Selesaikan Misi {level.orderNumber - 1}
                       </Button>
                     )}
                   </div>
                 </CardContent>
               </Card>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </div>
   );
 }

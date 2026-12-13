@@ -180,3 +180,8 @@ body {
 .nq-nav-done {
   animation: nqNavDone 300ms ease-out forwards;
 }
+
+/* Not-yet-reached part of the adventure path on the game map. */
+.nq-path-dashed {
+  background-image: repeating-linear-gradient(to bottom, #cfdac9 0 8px, transparent 8px 16px);
+}
