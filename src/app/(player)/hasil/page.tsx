@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Lock, Sparkles, Trophy } from "lucide-react";
+import { Download, Sparkles, Trophy } from "lucide-react";
 import { useGameStore } from "@/stores/useGameStore";
 import { exportMealPlanPdf } from "@/lib/export/mealPlan";
 import { AGE_GROUP_LABELS, MEAL_TIME_LABELS } from "@/lib/utils";
@@ -11,8 +11,10 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { FeedbackBanner } from "@/components/ui/toast-banner";
+import { LockedPanel } from "@/components/ui/locked-panel";
+import type { MealTime } from "@/types";
 
-const MEAL_ORDER = Object.keys(MEAL_TIME_LABELS);
+const MEAL_ORDER = Object.keys(MEAL_TIME_LABELS) as MealTime[];
 
 export default function ResultPage() {
   const profile = useGameStore((s) => s.profile);
@@ -25,21 +27,22 @@ export default function ResultPage() {
   const completed = levels.filter((level) => level.isCompleted).length;
 
   if (!postTest) {
+    const levelsDone = levels.length > 0 && completed === levels.length;
     return (
-      <Card className="mx-auto max-w-xl">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Lock className="h-5 w-5 text-[#C2410C]" />Hasil Akhir Belum Tersedia</CardTitle>
-          <CardDescription>Hasil akhir muncul setelah seluruh tahapan selesai.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <ol className="list-decimal space-y-1 pl-5 text-sm font-bold text-[#5A6D60]">
-            <li className={preTest ? "text-[#2F7A48]" : ""}>Pre-test {preTest ? "✓" : ""}</li>
-            <li className={completed === levels.length ? "text-[#2F7A48]" : ""}>Lima level petualangan ({completed}/{levels.length})</li>
-            <li>Post-test</li>
-          </ol>
-          <Link href="/dashboard" className={buttonVariants({ variant: "primary" })}>Kembali ke Beranda</Link>
-        </CardContent>
-      </Card>
+      <LockedPanel
+        title="Hasil Akhir Belum Tersedia"
+        description="Ringkasan nilai, lencana, dan menu harian muncul setelah seluruh tahapan selesai."
+        steps={[
+          { label: "Pre-test", detail: "ukur pemahaman awal", done: Boolean(preTest) },
+          { label: "Lima level petualangan", detail: `${completed} dari ${levels.length} level selesai`, done: levelsDone },
+          { label: "Post-test", detail: "ukur pemahaman akhir", done: false },
+        ]}
+        action={!preTest
+          ? { href: "/assessment/pre-test", label: "Kerjakan Pre-Test" }
+          : levelsDone
+            ? { href: "/assessment/post-test", label: "Kerjakan Post-Test" }
+            : { href: "/game", label: "Lanjutkan Peta Game" }}
+      />
     );
   }
 
@@ -47,7 +50,7 @@ export default function ResultPage() {
   const plan = mealPlans[0];
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <section className="nq-card-soft space-y-3 p-5 sm:p-7">
         <Badge variant="yellow"><Trophy className="h-3.5 w-3.5" />Petualangan Selesai</Badge>
         <h1 className="text-2xl font-black text-[#26352B] sm:text-3xl">Hebat, {profile.fullName}!</h1>
@@ -67,12 +70,12 @@ export default function ResultPage() {
         <Card>
           <CardHeader className="pb-2"><CardDescription className="font-bold">Pre-Test → Post-Test</CardDescription></CardHeader>
           <CardContent className="text-3xl font-black text-[#26352B]">
-            {preTest ? `${preTest.totalScore}%` : "—"} → <span className="text-[#2F7A48]">{postTest.totalScore}%</span>
+            {preTest ? `${preTest.totalScore}%` : "—"} → <span className={difference !== null && difference < 0 ? "text-[#C2410C]" : "text-[#2F7A48]"}>{postTest.totalScore}%</span>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2"><CardDescription className="font-bold">Selisih Nilai</CardDescription></CardHeader>
-          <CardContent className="text-3xl font-black text-[#C2410C]">
+          <CardContent className={`text-3xl font-black ${difference !== null && difference >= 0 ? "text-[#2F7A48]" : "text-[#C2410C]"}`}>
             {difference === null ? "—" : `${difference >= 0 ? "+" : ""}${difference} poin`}
           </CardContent>
         </Card>
@@ -101,13 +104,28 @@ export default function ResultPage() {
         <CardContent className="space-y-3">
           {plan ? (
             <>
-              <ul className="space-y-1 text-sm font-semibold text-[#26352B]">
-                {[...plan.items].sort((a, b) => MEAL_ORDER.indexOf(a.mealTime) - MEAL_ORDER.indexOf(b.mealTime)).map((item) => (
-                  <li key={item.id}>
-                    <span className="font-extrabold">{MEAL_TIME_LABELS[item.mealTime]}:</span> {item.foodName ?? item.foodItemId} ({item.portionDescription})
-                  </li>
-                ))}
-              </ul>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {MEAL_ORDER.map((mealTime) => {
+                  const items = plan.items.filter((item) => item.mealTime === mealTime);
+                  return (
+                    <div key={mealTime} className="rounded-2xl border-2 border-[#E9EFE0] bg-[#F4F6F3]/70 p-3.5">
+                      <p className="text-xs font-extrabold uppercase tracking-wide text-[#2F7A48]">{MEAL_TIME_LABELS[mealTime]}</p>
+                      {items.length ? (
+                        <ul className="mt-1.5 space-y-1">
+                          {items.map((item) => (
+                            <li key={item.id} className="text-sm font-bold text-[#26352B]">
+                              {item.foodName ?? item.foodItemId}
+                              <span className="block text-xs font-semibold text-[#5A6D60]">{item.portionDescription}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-1.5 text-sm font-semibold text-[#687A6E]">Belum diisi</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
               <Button variant="primary" onClick={() => exportMealPlanPdf(plan, profile.fullName, () => undefined)}>
                 <Download className="h-4 w-4" />Unduh Menu (PDF)
               </Button>

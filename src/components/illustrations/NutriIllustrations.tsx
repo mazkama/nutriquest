@@ -132,6 +132,13 @@ export function FoodIllustration({
   if (foodKey.startsWith("/api/illustrations/") || foodKey.startsWith("https://")) {
     return <Image src={foodKey} alt="" width={64} height={64} className={className} unoptimized />;
   }
+  if (foodKey.startsWith("emoji:")) {
+    return (
+      <span aria-hidden="true" className={`${className} inline-flex items-center justify-center rounded-full bg-[#F4F6F3] leading-none`}>
+        <span style={{ fontSize: "1.6em" }}>{foodKey.slice(6)}</span>
+      </span>
+    );
+  }
   switch (foodKey) {
     case "nasi":
       return (

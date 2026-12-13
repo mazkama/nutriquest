@@ -5,7 +5,7 @@ import { getServerAuthContext } from "@/lib/auth/session";
 import { getFoods, getHunterFoods, getPlateRule, getQuizContent, getLevels } from "@/lib/content/catalog";
 import { randomUUID } from "node:crypto";
 import {
-  computeNonDuplicatePoints, determineEarnedBadgeCodes, computeSequentialLevelStatus, evaluateFoodClassification,
+  computeNonDuplicatePoints, determineEarnedBadgeCodes, computeSequentialLevelStatus, evaluateDailyMenu, evaluateFoodClassification,
   evaluatePlateComposition, evaluateQuizAnswers,
 } from "@/lib/game/engine";
 import { all, one, transaction, write } from "@/lib/db/core";
@@ -15,7 +15,7 @@ import {
   deleteMealPlanSchema, saveMealPlanSchema, submitBuildPlateSchema,
   submitFoodHunterSchema, submitQuizGameSchema,
 } from "@/lib/validations/game";
-import type { BadgeItem, GameLevel, MealPlan, UserProfile } from "@/types";
+import type { BadgeItem, FoodCategory, GameLevel, MealPlan, UserProfile } from "@/types";
 
 function failure(message: string) {
   return { ok: false as const, message };
@@ -159,15 +159,19 @@ export async function saveMealPlanAction(input: unknown) {
   const { id, planName, toddlerAgeGroup, items } = parsed.data;
   getFoods();
   return transaction(() => {
+    if (!participantFlow(participant).hasPreTest) return failure("Kerjakan pre-test sebelum bermain.");
     const level = unlockedLevel(participant, "nutrition-plan");
     if (!level) return failure("Selesaikan misi sebelumnya terlebih dahulu.");
     if (id && !one("SELECT 1 FROM meal_plans WHERE id=? AND participant_id=?", id, participant)) {
       return failure("Rencana menu tidak ditemukan.");
     }
+    const categories = new Map<string, FoodCategory>();
     for (const item of items) {
-      if (!one(`SELECT 1 FROM food_items WHERE id=? AND (is_active=1 OR EXISTS
+      const food = one<{ category: FoodCategory }>(`SELECT category FROM food_items WHERE id=? AND (is_active=1 OR EXISTS
         (SELECT 1 FROM meal_plan_items WHERE food_item_id=food_items.id AND meal_plan_id=?))`,
-        item.foodItemId, id ?? null)) return failure("Bahan pangan tidak tersedia.");
+        item.foodItemId, id ?? null);
+      if (!food) return failure("Bahan pangan tidak tersedia.");
+      categories.set(item.foodItemId, food.category);
     }
     const planId = id || randomUUID();
     const now = new Date().toISOString();
@@ -181,10 +185,12 @@ export async function saveMealPlanAction(input: unknown) {
       write("INSERT INTO meal_plan_items VALUES (?, ?, ?, ?, ?)", randomUUID(), planId,
         item.mealTime, item.foodItemId, item.portionDescription);
     }
-    const score = new Set(items.map((item) => item.mealTime)).size * 20;
-    const result = recordOutcome(participant, level, { percentageScore: score, pointsEarned: 100, passed: true }, { planId });
+    // Score is recomputed here from the stored categories; the client's own preview is never trusted.
+    const menu = evaluateDailyMenu(items, (foodId) => categories.get(foodId), level.passingScore);
+    const result = recordOutcome(participant, level,
+      { percentageScore: menu.totalScore, pointsEarned: 100, passed: menu.passed }, { planId });
     const plan = mealPlans(participant).find((item) => item.id === planId)!;
-    return { ...result, score, passed: result.evaluation.passed, passingScore: level.passingScore, plan };
+    return { ...result, score: menu.totalScore, menu, passed: result.evaluation.passed, passingScore: level.passingScore, plan };
   });
 }
 

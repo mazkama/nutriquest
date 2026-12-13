@@ -139,3 +139,9 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 - Garis pendek antar kartu diganti jalur vertikal menyambung di kiri: hijau = sudah dilewati, putus-putus (`.nq-path-dashed`) = belum.
 - Node per misi: ✓ selesai, angka oranye berdenyut = misi berikutnya, 🔒 terkunci. Kartu tidak lagi zig-zag; badge "Lanjutkan di sini".
 - Dicek desktop 1366 + HP 375: tanpa overflow, console bersih; tsc + lint OK.
+
+## Misi 5 menu harian + lebar halaman (13 Des 2026, branch `menu-harian-kombinasi`)
+- Misi 5 (`/game/nutrition-plan`): pilih kombinasi per waktu makan (pokok 1, lauk 1–2, sayur 1–2, buah 1; selingan: buah/kudapan), porsi otomatis dari `defaultPortionHint`. Skor muncul di akhir, maks 100.
+- Penilaian `evaluateDailyMenu` (engine.ts): makan utama 4×5 poin (pokok/lauk/sayur/buah), selingan 20 jika ada buah/protein, 10 jika hanya pokok. Lulus 60. Server menghitung ulang dari kategori di DB; cek pre-test ditambahkan.
+- 21 makanan lokal baru (`EXTRA_FOOD_ITEMS`, ilustrasi `emoji:`), seed sekali lewat key `extra_foods_v1`; deskripsi [DRAFT] perlu ditinjau ahli gizi. Food Hunter tetap pakai makanan awal.
+- Hasil, pre-test, dan post-test sekarang lebar penuh; state terkunci memakai `LockedPanel` (3 langkah). Warna selisih nilai: hijau naik, oranye turun.

@@ -1,14 +1,33 @@
 import "server-only";
 
 import {
-  ASSESSMENT_QUESTIONS_DRAFT, EDUCATIONAL_ARTICLES, FOOD_ITEMS, INITIAL_BADGES, INITIAL_LEVELS,
+  ASSESSMENT_QUESTIONS_DRAFT, EDUCATIONAL_ARTICLES, EXTRA_FOOD_ITEMS, FOOD_ITEMS, INITIAL_BADGES, INITIAL_LEVELS,
   LEVEL1_SCENARIOS, LEVEL4_CHALLENGES, PLATE_RULES, PORTION_GUIDELINES, SKILL_INDICATORS,
 } from "@/data/mock-data";
 import { one, transaction, write } from "./core";
 
 const seedKey = "initial_catalog_v1";
+const extraFoodsKey = "extra_foods_v1";
 
 export function ensureCatalogSeeded() {
+  seedInitialCatalog();
+  seedExtraFoods();
+}
+
+/** Adds the extra local foods once; never touches foods the admin already edited or removed later. */
+function seedExtraFoods() {
+  if (one("SELECT 1 FROM app_settings WHERE key = ?", extraFoodsKey)) return;
+  transaction(() => {
+    if (one("SELECT 1 FROM app_settings WHERE key = ?", extraFoodsKey)) return;
+    for (const item of EXTRA_FOOD_ITEMS) {
+      write("INSERT OR IGNORE INTO food_items VALUES (?, ?, ?, ?, ?, ?, 1)",
+        item.id, item.name, item.category, item.illustrationKey, item.description, item.defaultPortionHint);
+    }
+    write("INSERT INTO app_settings VALUES (?, '1')", extraFoodsKey);
+  });
+}
+
+function seedInitialCatalog() {
   if (one("SELECT 1 FROM app_settings WHERE key = ?", seedKey)) return;
 
   transaction(() => {

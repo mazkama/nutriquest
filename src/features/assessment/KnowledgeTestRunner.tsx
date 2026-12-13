@@ -38,7 +38,7 @@ export function KnowledgeTestRunner({
 
   const existingResult = type === "pre_test" ? preTest : postTest;
   const [answers, setAnswers] = React.useState<Record<string, string>>({});
-    const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [history, setHistory] = React.useState(initialHistory);
 
@@ -73,7 +73,7 @@ export function KnowledgeTestRunner({
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="space-y-6">
       <div className="nq-card-soft space-y-3 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant={type === "pre_test" ? "orange" : "green"}>
@@ -136,7 +136,7 @@ export function KnowledgeTestRunner({
                 <p className="text-xs font-bold text-[#5A6D60]">
                   Selisih Pre vs Post
                 </p>
-                <p className="mt-1 text-3xl font-black text-[#C2410C]">
+                <p className={`mt-1 text-3xl font-black ${comparison.difference !== null && comparison.difference >= 0 ? "text-[#2F7A48]" : "text-[#C2410C]"}`}>
                   {comparison.difference !== null
                     ? `${comparison.difference >= 0 ? "+" : ""}${comparison.difference}`
                     : "—"}
@@ -146,7 +146,7 @@ export function KnowledgeTestRunner({
 
             {preTest && postTest && comparison.difference !== null ? (
               <FeedbackBanner
-                variant="success"
+                variant={comparison.difference >= 0 ? "success" : "info"}
                 title={`Perbandingan Pengetahuan: Pre-Test ${preTest.totalScore}% → Post-Test ${postTest.totalScore}%`}
                 description={`Status perubahan: ${comparison.status.toUpperCase()} (${
                   comparison.difference >= 0 ? "+" : ""
@@ -194,50 +194,77 @@ export function KnowledgeTestRunner({
         </Card>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Progress
-            value={answeredCount}
-            max={totalQuestions}
-            label={`Terjawab ${answeredCount} dari ${totalQuestions} soal`}
-          />
+          <div className="sticky top-20 z-10 rounded-2xl border-2 border-[#E9EFE0] bg-white/95 p-3 shadow-sm backdrop-blur sm:p-4">
+            <Progress
+              value={answeredCount}
+              max={totalQuestions}
+              label={`Terjawab ${answeredCount} dari ${totalQuestions} soal`}
+            />
+          </div>
 
-          {questions.map((question, qIdx) => (
-            <Card key={question.id}>
-              <CardHeader className="pb-3">
-                <Badge variant="neutral" className="w-fit">
-                  Soal {qIdx + 1}
-                </Badge>
-                <CardTitle className="text-base sm:text-lg pt-1">
-                  {question.questionText}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2.5">
-                {question.options.map((opt) => {
-                  const selected = answers[question.id] === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() =>
-                        setAnswers((prev) => ({
-                          ...prev,
-                          [question.id]: opt.id,
-                        }))
-                      }
-                      className={`w-full rounded-2xl border-2 p-3.5 text-left text-sm sm:text-base font-bold transition-all cursor-pointer ${
-                        selected
-                          ? "border-[#55A66F] bg-[#A8D5A2]/25 text-[#1F5330]"
-                          : "border-[#DCE6D5] bg-white text-[#26352B] hover:border-[#55A66F]"
+          {questions.map((question, qIdx) => {
+            const answered = Boolean(answers[question.id]);
+            return (
+              <Card key={question.id} className={answered ? "border-[#A8D5A2]" : undefined}>
+                <CardHeader className="pb-3">
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-black ${
+                        answered ? "bg-[#2F7A48] text-white" : "bg-[#F4F6F3] text-[#5A6D60]"
                       }`}
                     >
-                      {opt.text}
-                    </button>
-                  );
-                })}
-              </CardContent>
-            </Card>
-          ))}
+                      {answered ? <CheckCircle2 className="h-5 w-5" /> : qIdx + 1}
+                    </span>
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-xs font-extrabold uppercase tracking-wide text-[#2F7A48]">
+                        Soal {qIdx + 1} dari {totalQuestions}
+                      </p>
+                      <CardTitle className="text-base leading-snug sm:text-xl">{question.questionText}</CardTitle>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {question.options.map((opt, optIdx) => {
+                    const selected = answers[question.id] === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() =>
+                          setAnswers((prev) => ({
+                            ...prev,
+                            [question.id]: opt.id,
+                          }))
+                        }
+                        className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 text-left text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#2F7A48]/40 sm:text-base ${
+                          selected
+                            ? "border-[#2F7A48] bg-[#EAF3E7] text-[#1F5330]"
+                            : "border-[#DCE6D5] bg-white text-[#26352B] hover:border-[#A8D5A2]"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-black ${
+                            selected ? "bg-[#2F7A48] text-white" : "bg-[#F4F6F3] text-[#5A6D60]"
+                          }`}
+                        >
+                          {String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <span className="min-w-0">{opt.text}</span>
+                      </button>
+                    );
+                  })}
+                </CardContent>
+              </Card>
+            );
+          })}
 
-          <div className="flex justify-end">
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm font-semibold text-[#5A6D60]">
+              {answeredCount < totalQuestions
+                ? `${totalQuestions - answeredCount} soal belum dijawab.`
+                : "Semua soal sudah dijawab. Silakan kirim."}
+            </p>
             <Button
               type="submit"
               variant="primary"
@@ -248,7 +275,7 @@ export function KnowledgeTestRunner({
               <CheckCircle2 className="h-5 w-5" />
               {isSubmitting
                 ? "Menghitung Skor di Server..."
-                : `Kirim Jawaban ${title} (${answeredCount}/${totalQuestions})`}
+                : `Kirim Jawaban (${answeredCount}/${totalQuestions})`}
             </Button>
           </div>
         </form>

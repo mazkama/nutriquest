@@ -11,9 +11,11 @@ interface LevelHeaderProps {
   levelNumber: number;
   title: string;
   subtitle: string;
-  score: number;
+  /** Omit to hide the session score badge (e.g. when the score is only revealed at the end). */
+  score?: number;
   progressCurrent?: number;
   progressTotal?: number;
+  progressLabel?: string;
 }
 
 export function LevelHeader({
@@ -23,6 +25,7 @@ export function LevelHeader({
   score,
   progressCurrent,
   progressTotal,
+  progressLabel = "Progres Soal",
 }: LevelHeaderProps) {
   return (
     <div className="nq-card-soft space-y-4 p-4 sm:p-6">
@@ -37,10 +40,12 @@ export function LevelHeader({
 
         <div className="flex items-center gap-2">
           <Badge variant="green">Level {levelNumber} dari 5</Badge>
-          <Badge variant="yellow">
-            <Sparkles className="h-3.5 w-3.5 text-[#B97800]" />
-            Skor Sesi: {score}
-          </Badge>
+          {typeof score === "number" ? (
+            <Badge variant="yellow">
+              <Sparkles className="h-3.5 w-3.5 text-[#B97800]" />
+              Skor Sesi: {score}
+            </Badge>
+          ) : null}
         </div>
       </div>
 
@@ -59,7 +64,7 @@ export function LevelHeader({
         <Progress
           value={progressCurrent}
           max={progressTotal}
-          label={`Progres Soal (${progressCurrent}/${progressTotal})`}
+          label={`${progressLabel} (${progressCurrent}/${progressTotal})`}
         />
       ) : null}
     </div>

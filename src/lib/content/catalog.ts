@@ -2,6 +2,7 @@ import "server-only";
 
 import { all, one } from "@/lib/db/core";
 import { ensureCatalogSeeded } from "@/lib/db/seed";
+import { FOOD_ITEMS } from "@/data/mock-data";
 import type {
   AssessmentQuestion, ChallengeScenario, EducationalArticle, FoodItem, GameLevel, PlateEvaluationRule,
   PortionGuideline, QuizOption, SkillIndicator, ToddlerProfileScenario,
@@ -35,9 +36,13 @@ export function getFoods(includeInactive = false): FoodItem[] {
     }));
 }
 
+const CORE_FOOD_IDS = new Set(FOOD_ITEMS.map((food) => food.id));
+
+/** Two foods per category for Level 2, preferring the original catalog so added foods don't reshuffle it. */
 export function getHunterFoods(foods: FoodItem[]) {
   const countByCategory = new Map<FoodItem["category"], number>();
-  return foods.filter((food) => {
+  const ordered = [...foods].sort((a, b) => Number(CORE_FOOD_IDS.has(b.id)) - Number(CORE_FOOD_IDS.has(a.id)));
+  return ordered.filter((food) => {
     const count = countByCategory.get(food.category) ?? 0;
     countByCategory.set(food.category, count + 1);
     return count < 2;

@@ -2,6 +2,7 @@ import type {
   BadgeItem,
   FoodCategory,
   FoodItem,
+  MealTime,
   GameLevel,
   PlateEvaluationRule,
 } from "@/types";
@@ -230,4 +231,105 @@ export function determineEarnedBadgeCodes(
   }
 
   return earned;
+}
+
+// ---------------------------------------------------------------------------
+// Level 5 — My Nutrition Plan: score a day of meals, max 100.
+// ---------------------------------------------------------------------------
+
+export const DAILY_MEAL_TIMES = [
+  "sarapan", "selingan_pagi", "makan_siang", "selingan_sore", "makan_malam",
+] as const satisfies readonly MealTime[];
+
+export const MAIN_MEALS: ReadonlySet<MealTime> = new Set(["sarapan", "makan_siang", "makan_malam"]);
+
+/** Each meal is worth 20; a main meal splits that over the four parts of a balanced plate. */
+export const MEAL_MAX_SCORE = 20;
+const MAIN_PART_SCORE = 5;
+
+export type MealPart = "pokok" | "lauk" | "sayur" | "buah";
+
+export const MEAL_PART_CATEGORIES: Record<MealPart, FoodCategory[]> = {
+  pokok: ["karbohidrat"],
+  lauk: ["protein_hewani", "protein_nabati"],
+  sayur: ["sayuran"],
+  buah: ["buah_buahan"],
+};
+
+const PART_LABELS: Record<MealPart, string> = {
+  pokok: "makanan pokok", lauk: "lauk", sayur: "sayur", buah: "buah",
+};
+
+export interface MealScore {
+  mealTime: MealTime;
+  score: number;
+  maxScore: number;
+  /** Parts present in the meal (main meals) — drives the checklist in the UI. */
+  parts: Record<MealPart, boolean>;
+  feedback: string;
+}
+
+export interface DailyMenuEvaluation {
+  meals: MealScore[];
+  totalScore: number;
+  passed: boolean;
+  tips: string[];
+}
+
+/**
+ * Scores a daily menu. Main meals (sarapan, makan siang, makan malam) earn 5 points each
+ * for a staple, a protein side, a vegetable and a fruit. Snacks earn 20 when they include
+ * fruit or protein, 10 when they are only a staple, 0 when empty. Total is capped at 100.
+ */
+export function evaluateDailyMenu(
+  items: { mealTime: MealTime; foodItemId: string }[],
+  categoryOf: (foodId: string) => FoodCategory | undefined,
+  passingScore = 60
+): DailyMenuEvaluation {
+  const meals = DAILY_MEAL_TIMES.map<MealScore>((mealTime) => {
+    const categories = new Set(
+      items.filter((item) => item.mealTime === mealTime)
+        .map((item) => categoryOf(item.foodItemId))
+        .filter((category): category is FoodCategory => Boolean(category))
+    );
+    const parts = Object.fromEntries(
+      (Object.keys(MEAL_PART_CATEGORIES) as MealPart[]).map((part) => [
+        part, MEAL_PART_CATEGORIES[part].some((category) => categories.has(category)),
+      ])
+    ) as Record<MealPart, boolean>;
+
+    if (MAIN_MEALS.has(mealTime)) {
+      const missing = (Object.keys(parts) as MealPart[]).filter((part) => !parts[part]);
+      const score = (4 - missing.length) * MAIN_PART_SCORE;
+      const feedback = categories.size === 0
+        ? "Belum diisi."
+        : missing.length === 0
+          ? "Lengkap: ada makanan pokok, lauk, sayur, dan buah."
+          : `Belum ada ${missing.map((part) => PART_LABELS[part]).join(", ")}.`;
+      return { mealTime, score, maxScore: MEAL_MAX_SCORE, parts, feedback };
+    }
+
+    const nourishing = parts.buah || parts.lauk || parts.sayur;
+    const score = nourishing ? MEAL_MAX_SCORE : parts.pokok ? MEAL_MAX_SCORE / 2 : 0;
+    const feedback = nourishing
+      ? "Selingan bergizi."
+      : parts.pokok
+        ? "Tambahkan buah atau kudapan berprotein agar lebih bergizi."
+        : "Belum diisi.";
+    return { mealTime, score, maxScore: MEAL_MAX_SCORE, parts, feedback };
+  });
+
+  const tips: string[] = [];
+  const mainSides = items
+    .filter((item) => MAIN_MEALS.has(item.mealTime) && MEAL_PART_CATEGORIES.lauk.includes(categoryOf(item.foodItemId)!))
+    .map((item) => item.foodItemId);
+  if (mainSides.length >= 3 && new Set(mainSides).size === 1) {
+    tips.push("Lauk makan utama selalu sama. Coba variasikan, misalnya telur, ikan, dan tempe.");
+  }
+  if (!items.some((item) => categoryOf(item.foodItemId) === "protein_hewani")) {
+    tips.push("Belum ada protein hewani hari ini. Balita perlu telur, ikan, ayam, atau daging setiap hari.");
+  }
+
+  const totalScore = Math.min(100, meals.reduce((sum, meal) => sum + meal.score, 0));
+  return { meals, totalScore, passed: totalScore >= passingScore, tips };
 }

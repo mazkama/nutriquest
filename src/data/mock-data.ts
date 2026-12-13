@@ -231,6 +231,35 @@ export const FOOD_ITEMS: FoodItem[] = [
   },
 ];
 
+/**
+ * Additional local foods for more varied menus (Misi 5). Seeded once on top of
+ * FOOD_ITEMS; descriptions carry [DRAFT] until a nutritionist reviews them.
+ * An `emoji:` illustration key renders the emoji in a soft circle.
+ */
+export const EXTRA_FOOD_ITEMS: FoodItem[] = [
+  { id: "food-nasi-merah", name: "Nasi Merah", category: "karbohidrat", illustrationKey: "emoji:🍚", description: "[DRAFT] Karbohidrat berserat, bisa dicampur nasi putih agar lebih lembut.", defaultPortionHint: "3–5 sendok makan, dimasak lunak" },
+  { id: "food-ubi", name: "Ubi Jalar Kukus", category: "karbohidrat", illustrationKey: "emoji:🍠", description: "[DRAFT] Sumber energi manis alami dan vitamin A.", defaultPortionHint: "1/2 buah ukuran sedang" },
+  { id: "food-jagung", name: "Jagung Manis", category: "karbohidrat", illustrationKey: "emoji:🌽", description: "[DRAFT] Sumber energi dan serat; pipil dan haluskan untuk balita kecil.", defaultPortionHint: "3–4 sendok makan pipilan" },
+  { id: "food-bubur", name: "Bubur Nasi", category: "karbohidrat", illustrationKey: "emoji:🥣", description: "[DRAFT] Tekstur lembut, cocok untuk balita yang baru belajar mengunyah.", defaultPortionHint: "1 mangkuk kecil" },
+  { id: "food-mi", name: "Mi Telur Rebus", category: "karbohidrat", illustrationKey: "emoji:🍜", description: "[DRAFT] Variasi makanan pokok; pilih yang direbus, bukan mi instan.", defaultPortionHint: "1/2 mangkuk kecil" },
+  { id: "food-daging-sapi", name: "Daging Sapi", category: "protein_hewani", illustrationKey: "emoji:🥩", description: "[DRAFT] Kaya zat besi untuk mencegah anemia.", defaultPortionHint: "1 potong kecil cincang/giling" },
+  { id: "food-hati-ayam", name: "Hati Ayam", category: "protein_hewani", illustrationKey: "emoji:🍖", description: "[DRAFT] Sumber zat besi dan vitamin A yang tinggi.", defaultPortionHint: "1 potong kecil, dimasak matang" },
+  { id: "food-lele", name: "Ikan Lele", category: "protein_hewani", illustrationKey: "emoji:🐟", description: "[DRAFT] Protein hewani terjangkau, dagingnya lembut.", defaultPortionHint: "1 potong sedang tanpa duri" },
+  { id: "food-udang", name: "Udang", category: "protein_hewani", illustrationKey: "emoji:🦐", description: "[DRAFT] Protein dan mineral; perhatikan bila ada alergi.", defaultPortionHint: "3–4 ekor kecil, dicincang" },
+  { id: "food-telur-puyuh", name: "Telur Puyuh", category: "protein_hewani", illustrationKey: "emoji:🥚", description: "[DRAFT] Praktis untuk lauk maupun selingan.", defaultPortionHint: "2–3 butir rebus" },
+  { id: "food-kacang-hijau", name: "Kacang Hijau", category: "protein_nabati", illustrationKey: "emoji:🫘", description: "[DRAFT] Protein nabati, enak dijadikan bubur untuk selingan.", defaultPortionHint: "3–4 sendok makan bubur" },
+  { id: "food-kacang-merah", name: "Kacang Merah", category: "protein_nabati", illustrationKey: "emoji:🫘", description: "[DRAFT] Protein dan serat; masak sampai sangat lunak.", defaultPortionHint: "2–3 sendok makan" },
+  { id: "food-labu", name: "Labu Kuning", category: "sayuran", illustrationKey: "emoji:🎃", description: "[DRAFT] Manis alami dan kaya vitamin A.", defaultPortionHint: "2–3 sendok makan kukus/lumat" },
+  { id: "food-kangkung", name: "Kangkung", category: "sayuran", illustrationKey: "emoji:🥬", description: "[DRAFT] Sayur hijau yang mudah didapat; potong kecil.", defaultPortionHint: "2–3 sendok makan" },
+  { id: "food-buncis", name: "Buncis", category: "sayuran", illustrationKey: "emoji:🫛", description: "[DRAFT] Sayur renyah, potong kecil dan rebus lunak.", defaultPortionHint: "2–3 sendok makan potongan" },
+  { id: "food-tomat", name: "Tomat", category: "sayuran", illustrationKey: "emoji:🍅", description: "[DRAFT] Segar dan kaya vitamin C; bisa untuk sup.", defaultPortionHint: "2–3 iris" },
+  { id: "food-sawi", name: "Sawi Hijau", category: "sayuran", illustrationKey: "emoji:🥬", description: "[DRAFT] Sayur hijau untuk sup atau tumisan.", defaultPortionHint: "2–3 sendok makan" },
+  { id: "food-alpukat", name: "Alpukat", category: "buah_buahan", illustrationKey: "emoji:🥑", description: "[DRAFT] Lemak baik untuk tumbuh kembang otak.", defaultPortionHint: "2–3 sendok makan dikerok" },
+  { id: "food-mangga", name: "Mangga", category: "buah_buahan", illustrationKey: "emoji:🥭", description: "[DRAFT] Manis dan kaya vitamin A.", defaultPortionHint: "3–4 potong dadu" },
+  { id: "food-semangka", name: "Semangka", category: "buah_buahan", illustrationKey: "emoji:🍉", description: "[DRAFT] Segar dan banyak air; buang bijinya.", defaultPortionHint: "2–3 potong kecil" },
+  { id: "food-apel", name: "Apel", category: "buah_buahan", illustrationKey: "emoji:🍎", description: "[DRAFT] Kaya serat; kukus atau parut untuk balita kecil.", defaultPortionHint: "1/2 buah, diparut/kukus" },
+];
+
 export const LEVEL1_SCENARIOS: ToddlerProfileScenario[] = [
   {
     id: "sc-1",
