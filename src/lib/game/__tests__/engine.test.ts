@@ -4,11 +4,12 @@ import {
   computeNonDuplicatePoints,
   computeSequentialLevelStatus,
   determineEarnedBadgeCodes,
+  evaluateDailyMenu,
   evaluateFoodClassification,
   evaluatePlateComposition,
   evaluateQuizAnswers,
 } from "../engine.ts";
-import type { FoodItem, GameLevel, PlateEvaluationRule } from "../../../types/index.ts";
+import type { FoodCategory, FoodItem, GameLevel, MealTime, PlateEvaluationRule } from "../../../types/index.ts";
 
 const SAMPLE_FOODS: FoodItem[] = [
   {
@@ -212,4 +213,32 @@ test("evaluateFoodClassification menangani penempatan kosong dan nilai batas", (
   assert.equal(result.correctCount, 0);
   assert.equal(result.percentageScore, 0);
   assert.equal(result.passed, false);
+});
+
+test("evaluateDailyMenu: full balanced day scores 100", () => {
+  const cat: Record<string, FoodCategory> = { nasi: "karbohidrat", telur: "protein_hewani", tempe: "protein_nabati", bayam: "sayuran", pisang: "buah_buahan" };
+  const main = (mealTime: MealTime, lauk: string) => ["nasi", lauk, "bayam", "pisang"].map((foodItemId) => ({ mealTime, foodItemId }));
+  const items = [
+    ...main("sarapan", "telur"), ...main("makan_siang", "tempe"), ...main("makan_malam", "telur"),
+    { mealTime: "selingan_pagi" as const, foodItemId: "pisang" }, { mealTime: "selingan_sore" as const, foodItemId: "tempe" },
+  ];
+  const result = evaluateDailyMenu(items, (id) => cat[id]);
+  assert.equal(result.totalScore, 100);
+  assert.equal(result.passed, true);
+  assert.deepEqual(result.tips, []);
+});
+
+test("evaluateDailyMenu: partial meals, staple-only snack, unknown foods ignored", () => {
+  const cat: Record<string, FoodCategory> = { nasi: "karbohidrat", ayam: "protein_hewani" };
+  const result = evaluateDailyMenu([
+    { mealTime: "sarapan", foodItemId: "nasi" }, { mealTime: "sarapan", foodItemId: "ayam" },
+    { mealTime: "makan_siang", foodItemId: "nasi" }, { mealTime: "makan_siang", foodItemId: "ayam" },
+    { mealTime: "makan_malam", foodItemId: "nasi" }, { mealTime: "makan_malam", foodItemId: "ayam" },
+    { mealTime: "selingan_pagi", foodItemId: "nasi" }, { mealTime: "selingan_sore", foodItemId: "hilang" },
+  ], (id) => cat[id]);
+  assert.deepEqual(result.meals.map((meal) => meal.score), [10, 10, 10, 0, 10]);
+  assert.equal(result.totalScore, 40);
+  assert.equal(result.passed, false);
+  assert.match(result.meals[0]!.feedback, /sayur, buah/);
+  assert.equal(result.tips.length, 1); // same protein side three times
 });

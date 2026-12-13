@@ -103,8 +103,8 @@ const RULES: GuideRule[] = [
   ] } },
   { match: is("/game/nutrition-plan"), roles: ["participant"], guide: { id: "lv5", title: "Level 5: My Nutrition Plan", steps: [
     "Pilih usia balita, lalu isi lima waktu makan dari sarapan sampai makan malam.",
-    "Tambahkan bahan dan catatan porsi untuk setiap waktu makan.",
-    "Simpan menu, lalu unduh PDF untuk dibawa pulang.",
+    "Ketuk makanan untuk memadukan makanan pokok, lauk, sayur, dan buah. Porsinya terisi otomatis.",
+    "Klik Lihat Skor untuk menyimpan menu dan melihat nilainya (maksimal 100), lalu unduh PDF.",
   ] } },
   { match: is("/assessment/pre-test"), roles: ["participant"], guide: { id: "pretest", title: "Pre-test", steps: [
     "Jawab semua soal sesuai pengetahuan Ibu saat ini. Tidak apa-apa jika belum yakin.",
