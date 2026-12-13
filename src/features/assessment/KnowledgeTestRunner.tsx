@@ -83,14 +83,14 @@ export function KnowledgeTestRunner({
           <div className="flex gap-2">
             <Link
               href="/assessment/pre-test"
-              className="text-xs font-extrabold text-[#55A66F] hover:underline"
+              className="text-xs font-extrabold text-[#2F7A48] hover:underline"
             >
               Pre-Test
             </Link>
-            <span className="text-xs text-[#8A9C90]">•</span>
+            <span className="text-xs text-[#687A6E]">•</span>
             <Link
               href="/assessment/post-test"
-              className="text-xs font-extrabold text-[#55A66F] hover:underline"
+              className="text-xs font-extrabold text-[#2F7A48] hover:underline"
             >
               Post-Test
             </Link>
@@ -120,23 +120,23 @@ export function KnowledgeTestRunner({
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-[#FFF9ED] border border-[#E9EFE0] p-4 text-center">
+              <div className="rounded-2xl bg-[#F4F6F3] border border-[#E9EFE0] p-4 text-center">
                 <p className="text-xs font-bold text-[#5A6D60]">Skor {title}</p>
-                <p className="mt-1 text-3xl font-black text-[#55A66F]">
+                <p className="mt-1 text-3xl font-black text-[#2F7A48]">
                   {existingResult.totalScore}%
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#FFF9ED] border border-[#E9EFE0] p-4 text-center">
+              <div className="rounded-2xl bg-[#F4F6F3] border border-[#E9EFE0] p-4 text-center">
                 <p className="text-xs font-bold text-[#5A6D60]">Jawaban Benar</p>
                 <p className="mt-1 text-3xl font-black text-[#26352B]">
                   {existingResult.correctCount}/{existingResult.totalQuestions}
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#FFF9ED] border border-[#E9EFE0] p-4 text-center">
+              <div className="rounded-2xl bg-[#F4F6F3] border border-[#E9EFE0] p-4 text-center">
                 <p className="text-xs font-bold text-[#5A6D60]">
                   Selisih Pre vs Post
                 </p>
-                <p className="mt-1 text-3xl font-black text-[#FFA94D]">
+                <p className="mt-1 text-3xl font-black text-[#C2410C]">
                   {comparison.difference !== null
                     ? `${comparison.difference >= 0 ? "+" : ""}${comparison.difference}`
                     : "—"}
@@ -157,7 +157,7 @@ export function KnowledgeTestRunner({
             {history.length > 0 ? (
               <div className="space-y-2 rounded-2xl border border-[#E9EFE0] bg-[#FAFBF8] p-4">
                 <p className="flex items-center gap-1.5 text-sm font-extrabold text-[#26352B]">
-                  <History className="h-4 w-4 text-[#55A66F]" />
+                  <History className="h-4 w-4 text-[#2F7A48]" />
                   Riwayat Pengisian Asesmen
                 </p>
                 {history.slice(0, 5).map((item, idx) => (

@@ -33,7 +33,7 @@ export function ParticipantCodeCreator({ onCreated }: { onCreated?: () => void }
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><KeyRound className="h-5 w-5 text-[#55A66F]" />Buat Kode Peserta<HelpTip text="Satu kode untuk satu ibu. Ibu masuk dengan kode ini di tab Peserta, tanpa email atau kata sandi." /></CardTitle>
+        <CardTitle className="flex items-center gap-2"><KeyRound className="h-5 w-5 text-[#2F7A48]" />Buat Kode Peserta<HelpTip text="Satu kode untuk satu ibu. Ibu masuk dengan kode ini di tab Peserta, tanpa email atau kata sandi." /></CardTitle>
         <CardDescription>
           Cukup isi inisial atau nama panggilan ibu, tanpa nama lengkap atau data pribadi lain. Berikan kode yang muncul kepada ibu.
         </CardDescription>

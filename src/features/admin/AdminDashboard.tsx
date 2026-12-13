@@ -176,7 +176,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
               <Card>
                 <CardHeader className="pb-2">
                   <CardDescription>Tamat 5 Level</CardDescription>
-                  <CardTitle className="text-3xl text-[#55A66F]">
+                  <CardTitle className="text-3xl text-[#2F7A48]">
                     {totalCompletedGames}
                   </CardTitle>
                 </CardHeader>
@@ -184,7 +184,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
               <Card>
                 <CardHeader className="pb-2">
                   <CardDescription>Rata-rata Pre-Test</CardDescription>
-                  <CardTitle className="text-3xl text-[#FFA94D]">
+                  <CardTitle className="text-3xl text-[#C2410C]">
                     {avgPreTest}%
                   </CardTitle>
                 </CardHeader>
@@ -300,7 +300,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
                 <tbody className="divide-y divide-[#E9EFE0] font-semibold">
                   {paginatedParticipants.map((p) => (
                     <tr key={p.id}>
-                      <td className="py-3 pr-3 font-extrabold text-[#55A66F]">
+                      <td className="py-3 pr-3 font-extrabold text-[#2F7A48]">
                         {p.participantCode}
                       </td>
                       <td className="py-3 pr-3 font-extrabold">{p.fullName}</td>
@@ -376,7 +376,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm font-semibold text-[#5A6D60]">
-              <div className="rounded-2xl border border-[#E9EFE0] bg-[#FFF9ED] p-4">
+              <div className="rounded-2xl border border-[#E9EFE0] bg-[#F4F6F3] p-4">
                 <p className="font-extrabold text-[#26352B]">
                   Mode Operasi Saat Ini
                 </p>
@@ -384,7 +384,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
                   Pengaturan dan hasil peserta tersimpan di SQLite.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E9EFE0] bg-[#FFF9ED] p-4">
+              <div className="rounded-2xl border border-[#E9EFE0] bg-[#F4F6F3] p-4">
                 <p className="font-extrabold text-[#26352B]">
                   Endpoint Laporan CSV/JSON
                 </p>

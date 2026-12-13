@@ -4,7 +4,7 @@
   --color-primary: #55a66f;
   --color-primary-dark: #3f8a58;
   --color-secondary: #a8d5a2;
-  --color-cream: #fff9ed;
+  --color-cream: #f4f6f3;
   --color-orange: #ffa94d;
   --color-yellow: #ffd166;
   --color-soft-pink: #f7c8c8;
@@ -15,7 +15,7 @@
 }
 
 :root {
-  --bg-cream: #fff9ed;
+  --bg-cream: #f4f6f3;
   --ink-primary: #26352b;
   --brand-green: #55a66f;
   --brand-green-soft: #a8d5a2;
@@ -49,7 +49,7 @@ body {
 }
 
 .nq-card-soft {
-  background-color: #fffdf7;
+  background-color: #fbfcfa;
   border-radius: 1.5rem;
   border: 2px solid #e6eedb;
   box-shadow: 0 6px 18px -6px rgba(85, 166, 111, 0.14);
@@ -82,4 +82,101 @@ body {
 
 .animate-pop-in {
   animation: popIn 0.24s ease-out forwards;
+}
+
+/* Tooltip bubble: fade in (opacity only, the position uses transform). */
+@keyframes nqTipIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nq-tip {
+  animation: nqTipIn 140ms ease-out;
+}
+
+/* Thin, quiet scrollbar for side panels; space is reserved so content never shifts. */
+.nq-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d5dec8 transparent;
+  scrollbar-gutter: stable;
+}
+
+.nq-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nq-scroll::-webkit-scrollbar-thumb {
+  background-color: #d5dec8;
+  border-radius: 9999px;
+}
+
+.nq-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-tip {
+    animation: none;
+  }
+}
+
+/* Indeterminate progress bar on the loading screen. */
+@keyframes nqLoadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.nq-loading-bar {
+  animation: nqLoadingBar 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-loading-bar {
+    animation: none;
+    width: 100%;
+  }
+}
+
+/* Top navigation progress: grows quickly, then slows while waiting. */
+@keyframes nqNavProgress {
+  0% {
+    width: 0%;
+  }
+  20% {
+    width: 45%;
+  }
+  60% {
+    width: 75%;
+  }
+  100% {
+    width: 90%;
+  }
+}
+
+@keyframes nqNavDone {
+  from {
+    width: 90%;
+    opacity: 1;
+  }
+  to {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+.nq-nav-progress {
+  animation: nqNavProgress 6s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  box-shadow: 0 0 8px rgba(47, 122, 72, 0.5);
+}
+
+.nq-nav-done {
+  animation: nqNavDone 300ms ease-out forwards;
 }

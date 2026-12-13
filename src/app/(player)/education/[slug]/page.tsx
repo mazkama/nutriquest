@@ -39,7 +39,7 @@ export default async function EducationDetailPage({
               <Clock className="h-3.5 w-3.5" />
               {article.readTimeMinutes} menit baca
             </Badge>
-            <span className="text-xs font-bold text-[#8A9C90]">
+            <span className="text-xs font-bold text-[#687A6E]">
               {article.publishedAt ? formatDateID(article.publishedAt) : ""}
             </span>
           </div>
@@ -49,7 +49,7 @@ export default async function EducationDetailPage({
         </CardHeader>
 
         <CardContent className="space-y-5">
-          <div className="rounded-2xl bg-[#FFF9ED] border-2 border-[#E9EFE0] p-4 text-sm sm:text-base font-bold text-[#26352B]">
+          <div className="rounded-2xl bg-[#F4F6F3] border-2 border-[#E9EFE0] p-4 text-sm sm:text-base font-bold text-[#26352B]">
             {article.summary}
           </div>
 
@@ -60,7 +60,7 @@ export default async function EducationDetailPage({
           </div>
 
           <div className="rounded-2xl border-2 border-dashed border-[#A8D5A2] bg-[#FAFBF8] p-4 text-xs sm:text-sm font-bold text-[#5A6D60] flex items-start gap-2.5">
-            <FileCheck2 className="h-5 w-5 shrink-0 text-[#55A66F]" />
+            <FileCheck2 className="h-5 w-5 shrink-0 text-[#2F7A48]" />
             <div>
               <p className="text-[#26352B] font-extrabold">
                 Referensi

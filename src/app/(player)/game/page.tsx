@@ -101,7 +101,7 @@ export default function GameMapPage() {
 
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-extrabold uppercase tracking-wide text-[#55A66F]">
+                        <span className="text-xs font-extrabold uppercase tracking-wide text-[#2F7A48]">
                           {level.subtitle}
                         </span>
                         {level.isCompleted ? (

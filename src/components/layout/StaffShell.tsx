@@ -57,36 +57,36 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
 
   const logout = (
     <form action={logoutAction}>
-      <button type="submit" className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold text-[#B93838] hover:bg-[#F7C8C8]/40">
+      <button type="submit" className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold text-[#B93838] transition-colors duration-200 hover:bg-[#F7C8C8]/40">
         <LogOut className="h-4 w-4" />Keluar
       </button>
     </form>
   );
 
   return (
-    <div className="min-h-screen bg-[#FFF9ED]">
+    <div className="min-h-screen bg-[#F4F6F3]">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r-2 border-[#E9EFE0] bg-white lg:flex">
-        <Link href={nav[0]!.href} className="flex items-center gap-2.5 px-5 py-5">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r-2 border-[#E9EFE0] bg-white lg:flex">
+        <Link href={nav[0]!.href} className="flex shrink-0 items-center gap-2.5 px-5 py-5">
           <NutriLogo className="h-10 w-10" />
           <div className="leading-tight">
             <span className="block text-lg font-black text-[#26352B]">NutriQuest</span>
-            <span className="block text-xs font-bold text-[#55A66F]">{ROLE_LABELS[profile.role]}</span>
+            <span className="block text-xs font-bold text-[#2F7A48]">{ROLE_LABELS[profile.role]}</span>
           </div>
         </Link>
-        <nav aria-label="Navigasi staf" className="flex-1 space-y-5 px-3 pb-4">
+        <nav aria-label="Navigasi staf" className="nq-scroll min-h-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden overscroll-contain pl-3 pr-1.5 pb-4">
           {groups.map((group) => (
             <div key={group} className="space-y-1">
-              <p className="px-3 text-[11px] font-black uppercase tracking-wider text-[#8A9C90]">{group}</p>
+              <p className="px-3 text-[11px] font-black uppercase tracking-wider text-[#687A6E]">{group}</p>
               {nav.filter((item) => item.group === group).map((item) => {
                 const Icon = item.icon;
                 const active = isActive(pathname, item.href);
                 return (
-                  <Tip key={item.href} text={item.hint} side="right" className="flex w-full">
+                  <Tip key={item.href} text={item.hint} side="right" delay={500} className="flex w-full">
                     <Link href={item.href} aria-current={active ? "page" : undefined}
-                      className={cn("flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold transition-colors",
-                        active ? "bg-[#55A66F] text-white" : "text-[#5A6D60] hover:bg-[#A8D5A2]/25 hover:text-[#26352B]")}>
-                      <Icon className="h-4 w-4" />{item.label}
+                      className={cn("flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F7A48]/40",
+                        active ? "bg-[#2F7A48] text-white shadow-sm" : "text-[#5A6D60] hover:bg-[#EAF3E7] hover:text-[#26352B]")}>
+                      <Icon className="h-4 w-4 shrink-0" /><span className="truncate">{item.label}</span>
                     </Link>
                   </Tip>
                 );
@@ -94,10 +94,10 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
             </div>
           ))}
         </nav>
-        <div className="border-t-2 border-[#E9EFE0] p-3">
+        <div className="shrink-0 border-t-2 border-[#E9EFE0] p-3">
           <p className="truncate px-3 pb-2 text-sm font-bold text-[#26352B]">{profile.fullName}</p>
           <button type="button" onClick={openQuickGuide}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold text-[#8A6A00] hover:bg-[#FFD166]/30">
+            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold text-[#2F7A48] transition-colors duration-200 hover:bg-[#EAF3E7]">
             <LifeBuoy className="h-4 w-4" />Bantuan halaman ini
           </button>
           {logout}
@@ -105,15 +105,15 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b-2 border-[#E9EFE0] bg-[#FFF9ED]/95 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b-2 border-[#E9EFE0] bg-[#F4F6F3]/95 px-4 py-3 backdrop-blur lg:hidden">
         <Link href={nav[0]!.href} className="flex items-center gap-2">
           <NutriLogo className="h-9 w-9" />
           <span className="text-base font-black text-[#26352B]">NutriQuest</span>
         </Link>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#55A66F]">{ROLE_LABELS[profile.role]}</span>
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#2F7A48]">{ROLE_LABELS[profile.role]}</span>
           <button type="button" onClick={openQuickGuide} aria-label="Bantuan halaman ini"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#FFD166] bg-white text-[#8A6A00]">
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#A8D5A2] bg-white text-[#2F7A48]">
             <LifeBuoy className="h-4 w-4" />
           </button>
         </div>
@@ -133,7 +133,7 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
           <div className="absolute inset-x-0 bottom-0 space-y-1 rounded-t-3xl bg-white p-4 pb-8">
             <div className="flex items-center justify-between px-3 pb-2">
               <p className="font-black text-[#26352B]">Menu Lainnya</p>
-              <button type="button" aria-label="Tutup" onClick={() => setMoreOpen(false)} className="rounded-full p-1.5 text-[#5A6D60] hover:bg-[#FFF9ED]">
+              <button type="button" aria-label="Tutup" onClick={() => setMoreOpen(false)} className="rounded-full p-1.5 text-[#5A6D60] hover:bg-[#F4F6F3]">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -143,7 +143,7 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
               return (
                 <Link key={item.href} href={item.href}
                   className={cn("flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-extrabold",
-                    active ? "bg-[#55A66F] text-white" : "text-[#26352B] hover:bg-[#FFF9ED]")}>
+                    active ? "bg-[#2F7A48] text-white" : "text-[#26352B] hover:bg-[#F4F6F3]")}>
                   <Icon className="h-5 w-5" />{item.label}
                 </Link>
               );
@@ -162,7 +162,7 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
             return (
               <Link key={item.href} href={item.href}
                 className={cn("flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[11px] font-extrabold",
-                  active ? "bg-[#55A66F] text-white" : "text-[#5A6D60]")}>
+                  active ? "bg-[#2F7A48] text-white" : "text-[#5A6D60]")}>
                 <Icon className="h-5 w-5" /><span className="truncate">{item.label.split(" ")[0]}</span>
               </Link>
             );
@@ -170,7 +170,7 @@ export function StaffShell({ profile, children }: { profile: UserProfile; childr
           {overflow ? (
             <button type="button" onClick={() => setMoreOpen(true)} aria-expanded={moreOpen}
               className={cn("flex min-h-12 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[11px] font-extrabold",
-                secondaryActive ? "bg-[#55A66F] text-white" : "text-[#5A6D60]")}>
+                secondaryActive ? "bg-[#2F7A48] text-white" : "text-[#5A6D60]")}>
               <MoreHorizontal className="h-5 w-5" /><span>Lainnya</span>
             </button>
           ) : (

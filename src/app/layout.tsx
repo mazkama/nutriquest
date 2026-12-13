@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
+import { NavigationProgress } from "@/components/layout/NavigationProgress";
 
 export const metadata: Metadata = {
   title: "NutriQuest — Petualangan Piring Sehat",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#55A66F",
+  themeColor: "#2F7A48",
   width: "device-width",
   initialScale: 1,
 };
@@ -23,7 +24,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className="min-h-screen bg-[#FFF9ED] text-[#26352B] antialiased">
+      <body className="min-h-screen bg-[#F4F6F3] text-[#26352B] antialiased">
+        <NavigationProgress />
         <QueryProvider>
           {children}
           <PwaRegister />

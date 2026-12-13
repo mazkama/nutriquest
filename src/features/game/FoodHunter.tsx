@@ -71,7 +71,7 @@ function DraggableFoodCard({
         isDragging ? "z-30 scale-105 shadow-xl border-[#55A66F]" : ""
       } ${
         isSelected
-          ? "border-[#FFA94D] bg-[#FFF9ED] ring-3 ring-[#FFA94D]/40"
+          ? "border-[#FFA94D] bg-[#F4F6F3] ring-3 ring-[#FFA94D]/40"
           : "border-[#DCE6D5] hover:border-[#55A66F]"
       }`}
     >
@@ -127,7 +127,7 @@ function CategoryDropZone({
       </div>
 
       {items.length === 0 ? (
-        <div className="flex flex-1 items-center justify-center rounded-2xl border-2 border-dashed border-[#E9EFE0] p-3 text-center text-xs font-bold text-[#8A9C90]">
+        <div className="flex flex-1 items-center justify-center rounded-2xl border-2 border-dashed border-[#E9EFE0] p-3 text-center text-xs font-bold text-[#687A6E]">
           {selectedFoodId
             ? `Ketuk di sini untuk memasukkan ke ${meta.label}`
             : "Tarik bahan makanan ke kotak ini"}
@@ -144,7 +144,7 @@ function CategoryDropZone({
                     ? isCorrect
                       ? "border-[#55A66F] bg-[#A8D5A2]/30 text-[#1F5330]"
                       : "border-[#E05252] bg-[#F7C8C8]/45 text-[#7A2727]"
-                    : "border-[#E9EFE0] bg-[#FFF9ED] text-[#26352B]"
+                    : "border-[#E9EFE0] bg-[#F4F6F3] text-[#26352B]"
                 }`}
               >
                 <FoodIllustration
@@ -369,7 +369,7 @@ export function FoodHunter({ foods }: { foods: FoodItem[] }) {
               {foods.map((food) => (
                 <div
                   key={food.id}
-                  className="flex items-start gap-3 rounded-2xl border border-[#E9EFE0] bg-[#FFF9ED] p-3"
+                  className="flex items-start gap-3 rounded-2xl border border-[#E9EFE0] bg-[#F4F6F3] p-3"
                 >
                   <FoodIllustration
                     foodKey={food.illustrationKey}
@@ -378,7 +378,7 @@ export function FoodHunter({ foods }: { foods: FoodItem[] }) {
                   <div>
                     <p className="text-sm font-extrabold text-[#26352B]">
                       {food.name} →{" "}
-                      <span className="text-[#55A66F]">
+                      <span className="text-[#2F7A48]">
                         {FOOD_CATEGORY_META[food.category].label}
                       </span>
                     </p>

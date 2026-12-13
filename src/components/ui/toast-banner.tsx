@@ -31,7 +31,7 @@ export function FeedbackBanner({
       Icon: AlertCircle,
     },
     info: {
-      box: "border-[#A8D5A2] bg-[#FFF9ED] text-[#26352B]",
+      box: "border-[#A8D5A2] bg-[#F4F6F3] text-[#26352B]",
       Icon: Info,
     },
   }[variant];

@@ -119,6 +119,14 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 - [ ] Pemilik: siapkan server (pm2, pindahkan env ke folder data, hentikan Node project aaPanel), isi secret SSH, aturan proteksi branch main, lalu PR `setup-cicd` sebagai uji pertama.
 - Catatan: GitHub tidak mengizinkan penulis PR meng-approve PR sendiri. Butuh akun kedua sebagai reviewer, atau jumlah approval 0.
 
+## Kontras warna (13 Des 2026, branch `perbaiki-kontras-warna`, belum di-push)
+
+- Komplain customer: latar kuning membuat cepat lelah, dan elemen oranye kurang kontras.
+- [x] Latar `#FFF9ED` diganti `#F4F6F3` (43 tempat, plus globals dan manifest). Teks/ikon oranye `#FFA94D` diganti `#C2410C` (kontras 1.9 → 5.2). Teks abu `#8A9C90` diganti `#687A6E` (2.9 → 4.6). Teks hijau `#55A66F` diganti `#2F7A48` (3.0 → 5.3). Latar hijau dengan teks putih (tombol utama + 12 elemen) diganti `#2F7A48`. Tombol danger diganti `#C93B3B`. Panduan cepat dari kuning ke hijau muda.
+- [x] Typecheck dan lint lulus. Sedang dicoba pemilik di lokal (port 3000), belum commit.
+- [x] Sidebar admin: tooltip dipindah ke portal `position: fixed` (`Tip.tsx`) sehingga sidebar tidak lagi mendapat scroll horizontal atau bergeser saat hover. Tooltip muncul setelah jeda (500 ms di sidebar, 80 ms untuk ikon ?) dengan fade, dan hilang saat scroll. Scrollbar sidebar dibuat tipis (`.nq-scroll`), dan hover diperhalus. Diuji otomatis di Chrome: lebar konten nav tetap 244/244, tidak ada tooltip yang berkedip saat kursor menyapu cepat.
+- [x] Loading: `LoadingScreen` (logo + bar) menggantikan teks polos di PlayerShell. `PageSkeleton` + `loading.tsx` di setiap folder halaman (player, admin, fasilitator). `NavigationProgress` adalah bar hijau tipis di atas layar sejak link diklik. Diuji di build produksi: bar dan skeleton muncul sekitar 50 ms setelah klik. Di `next dev` skeleton jarang terlihat karena tidak ada prefetch.
+
 ## Saat dilanjutkan
 
 - [ ] Cek tampilan `/`, `/panduan`, `/login` (dua tab), `/facilitator` (Buat Kode), `/hasil` di HP dan desktop. Server berjalan di port 3000.

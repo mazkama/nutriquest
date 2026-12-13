@@ -230,7 +230,7 @@ export function NutritionPlan({ foods, guidelines }: { foods: FoodItem[]; guidel
             </div>
 
             {activeGuidelines.length > 0 ? (
-              <div className="rounded-2xl border border-[#DCE6D5] bg-[#FFF9ED] p-3 text-xs font-semibold text-[#5A6D60] space-y-1">
+              <div className="rounded-2xl border border-[#DCE6D5] bg-[#F4F6F3] p-3 text-xs font-semibold text-[#5A6D60] space-y-1">
                 <p className="font-extrabold text-[#26352B]">
                   Acuan Porsi Terkonfigurasi ({AGE_GROUP_LABELS[ageGroup]}):
                 </p>
@@ -304,7 +304,7 @@ export function NutritionPlan({ foods, guidelines }: { foods: FoodItem[]; guidel
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <CalendarCheck className="h-5 w-5 text-[#55A66F]" />
+                  <CalendarCheck className="h-5 w-5 text-[#2F7A48]" />
                   Ringkasan Menu Harian ({AGE_GROUP_LABELS[ageGroup]})
                 </CardTitle>
                 <CardDescription>
@@ -332,7 +332,7 @@ export function NutritionPlan({ foods, guidelines }: { foods: FoodItem[]; guidel
               return (
                 <div
                   key={mt}
-                  className="rounded-2xl border-2 border-[#E9EFE0] bg-[#FFF9ED]/70 p-3.5"
+                  className="rounded-2xl border-2 border-[#E9EFE0] bg-[#F4F6F3]/70 p-3.5"
                 >
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-extrabold text-[#26352B]">
@@ -344,7 +344,7 @@ export function NutritionPlan({ foods, guidelines }: { foods: FoodItem[]; guidel
                   </div>
 
                   {items.length === 0 ? (
-                    <p className="text-xs font-semibold text-[#8A9C90]">
+                    <p className="text-xs font-semibold text-[#687A6E]">
                       Belum ada bahan ditambahkan untuk waktu makan ini.
                     </p>
                   ) : (

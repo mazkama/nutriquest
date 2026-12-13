@@ -161,7 +161,7 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
                 {indicators.map((ind, idx) => (
                   <div
                     key={ind.id}
-                    className="rounded-2xl border-2 border-[#E9EFE0] bg-[#FFF9ED]/70 p-4 space-y-2.5"
+                    className="rounded-2xl border-2 border-[#E9EFE0] bg-[#F4F6F3]/70 p-4 space-y-2.5"
                   >
                     <div>
                       <p className="text-sm sm:text-base font-extrabold text-[#26352B]">
@@ -187,7 +187,7 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
                             }
                             className={`rounded-xl border-2 px-2.5 py-2 text-xs font-extrabold transition-colors cursor-pointer ${
                               active
-                                ? "border-[#55A66F] bg-[#55A66F] text-white"
+                                ? "border-[#55A66F] bg-[#2F7A48] text-white"
                                 : "border-[#DCE6D5] bg-white text-[#26352B] hover:border-[#55A66F]"
                             }`}
                           >
@@ -257,7 +257,7 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
                 <p className="text-xs sm:text-sm font-semibold text-[#5A6D60]">
                   Catatan: {rec.notes}
                 </p>
-                <p className="text-[11px] font-bold text-[#8A9C90]">
+                <p className="text-[11px] font-bold text-[#687A6E]">
                   Penilai: {rec.facilitatorName}
                 </p>
               </div>

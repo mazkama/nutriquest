@@ -18,7 +18,7 @@ const STEPS = [
 
 export default function GuidePage() {
   return (
-    <main className="min-h-screen bg-[#FFF9ED] px-4 py-6 sm:px-8">
+    <main className="min-h-screen bg-[#F4F6F3] px-4 py-6 sm:px-8">
       <div className="mx-auto max-w-3xl space-y-6">
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-[#5A6D60] hover:text-[#26352B]">
           <ArrowLeft className="h-4 w-4" />Kembali
@@ -27,7 +27,7 @@ export default function GuidePage() {
           <NutriLogo className="h-12 w-12" />
           <div>
             <h1 className="text-2xl font-black text-[#26352B] sm:text-3xl">Panduan Bermain</h1>
-            <p className="text-sm font-bold text-[#55A66F]">Play, Choose, and Build a Healthy Plate</p>
+            <p className="text-sm font-bold text-[#2F7A48]">Play, Choose, and Build a Healthy Plate</p>
           </div>
         </header>
 
@@ -50,7 +50,7 @@ export default function GuidePage() {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl border-2 border-[#FFD166] bg-white p-4">
-            <p className="flex items-center gap-2 font-extrabold text-[#26352B]"><ShieldCheck className="h-5 w-5 text-[#55A66F]" />Data Ibu terjaga</p>
+            <p className="flex items-center gap-2 font-extrabold text-[#26352B]"><ShieldCheck className="h-5 w-5 text-[#2F7A48]" />Data Ibu terjaga</p>
             <p className="mt-1 text-sm font-semibold text-[#5A6D60]">
               NutriQuest hanya mencatat inisial dan kelompok usia balita. Profil balita di permainan adalah contoh fiktif.
               Hasil hanya dilihat fasilitator untuk evaluasi kegiatan.

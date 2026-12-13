@@ -4,7 +4,7 @@
   "description": "Aplikasi game edukasi gizi balita usia 1–5 tahun untuk ibu, fasilitator, dan administrator.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFF9ED",
+  "background_color": "#F4F6F3",
   "theme_color": "#55A66F",
   "lang": "id",
   "icons": [
