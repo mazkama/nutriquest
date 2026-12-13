@@ -52,7 +52,14 @@ jobs:
           DEPLOY_SHA: ${{ github.sha }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # Accept the key as plain text (Windows line endings stripped) or as one line of base64.
+          if printf '%s' "$SSH_PRIVATE_KEY" | grep -q 'BEGIN'; then
+            printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          else
+            printf '%s' "$SSH_PRIVATE_KEY" | tr -d ' \r\n' | base64 -d > ~/.ssh/deploy_key
+          fi
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null || { echo "::error::Secret SSH_PRIVATE_KEY tidak terbaca sebagai kunci SSH. Isi ulang secret-nya."; exit 1; }
           ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" \
             "bash -lc 'cd /www/wwwroot/nutriquest && git fetch --quiet origin main && git reset --hard $DEPLOY_SHA && bash scripts/deploy.sh'"
