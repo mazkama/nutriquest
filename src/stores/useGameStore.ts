@@ -74,11 +74,7 @@ export const useGameStore = create<GameState>()(
             ...state.profile,
             role,
             fullName:
-              role === "admin"
-                ? "Admin NutriQuest"
-                : role === "facilitator"
-                ? "Bidan Ratna Sari"
-                : "Ibu Siti Rahmawati",
+              role === "admin" ? "Admin NutriQuest" : "Ibu Siti Rahmawati",
           },
         })),
 

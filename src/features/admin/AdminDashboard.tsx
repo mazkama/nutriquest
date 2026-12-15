@@ -37,6 +37,8 @@ import {
 import { Input, Select } from "@/components/ui/input";
 import { FeedbackBanner } from "@/components/ui/toast-banner";
 import { AdminAccountsPanel } from "@/features/admin/AdminAccountsPanel";
+import { FlowSettingsForm } from "@/features/admin/FlowSettingsForm";
+import type { FlowSettings } from "@/lib/game/flow-rules";
 import { ParticipantCardList } from "@/components/staff/ParticipantCardList";
 
 export type AdminTab =
@@ -51,13 +53,14 @@ export type AdminTab =
 type Catalog = NonNullable<Awaited<ReturnType<typeof getAdminCatalogAction>>["data"]>;
 type Account = NonNullable<Awaited<ReturnType<typeof getAdminUsersAction>>["data"]>[number];
 
-export function AdminDashboard({ activeTab, participants, initialUsers, catalog, message, currentUserId }: {
+export function AdminDashboard({ activeTab, participants, initialUsers, catalog, message, currentUserId, flowSettings }: {
   activeTab: AdminTab;
   participants: StaffParticipantSummary[];
   initialUsers: Account[];
   catalog?: Catalog;
   message?: string;
   currentUserId?: string;
+  flowSettings?: FlowSettings;
 }) {
   const [search, setSearch] = React.useState("");
   const [ageFilter, setAgeFilter] = React.useState("all");
@@ -238,7 +241,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
         ) : null}
 
         {activeTab === "participants" ? (
-          <AdminAccountsPanel initialUsers={initialUsers} participants={participants} currentUserId={currentUserId} />
+          <AdminAccountsPanel initialUsers={initialUsers} currentUserId={currentUserId} />
         ) : null}
 
         {(activeTab === "participants" || activeTab === "reports") ? (
@@ -283,7 +286,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
             </CardHeader>
             <CardContent className="space-y-4 overflow-x-auto">
               <ParticipantCardList className="md:hidden" participants={paginatedParticipants} actions={(p) => (
-                <Link href={`/facilitator/participants/${p.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Detail</Link>
+                <Link href={`/admin/monitor/${p.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Detail</Link>
               )} />
               <table className="hidden w-full min-w-[640px] text-left text-sm md:table">
                 <thead>
@@ -320,7 +323,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
                       </td>
                       <td className="py-3">
                         <Link
-                          href={`/facilitator/participants/${p.id}`}
+                          href={`/admin/monitor/${p.id}`}
                           className={buttonVariants({
                             variant: "outline",
                             size: "sm",
@@ -367,6 +370,8 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
         {activeTab === "education" ? catalog && <AdminEducationFoodPanel catalog={catalog} /> : null}
         {activeTab === "assessments" ? catalog && <AdminAssessmentPanel catalog={catalog} /> : null}
 
+        {activeTab === "settings" && flowSettings ? <FlowSettingsForm initial={flowSettings} /> : null}
+
         {activeTab === "settings" ? (
           <Card>
             <CardHeader>
@@ -391,7 +396,7 @@ export function AdminDashboard({ activeTab, participants, initialUsers, catalog,
                 <p className="mt-1">
                   Tersedia di <code>/api/reports/export</code> dan{" "}
                   <code>/api/reports/export?format=csv</code> khusus untuk
-                  Fasilitator dan Administrator.
+                  Administrator.
                 </p>
               </div>
             </CardContent>

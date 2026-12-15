@@ -96,7 +96,7 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
         <div className="space-y-1.5">
           <Badge variant="orange">
             <CheckSquare className="h-3.5 w-3.5" />
-            Penilaian Keterampilan Praktis (Fasilitator)
+            Penilaian Keterampilan Praktis
           </Badge>
           <h1 className="text-2xl sm:text-3xl font-black text-[#26352B]">
             Observasi Keterampilan Ibu
@@ -108,11 +108,11 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
         </div>
 
         <Link
-          href="/facilitator"
+          href="/admin/monitor"
           className={buttonVariants({ variant: "outline", size: "md" })}
         >
           <UserCheck className="h-4 w-4" />
-          Dashboard Fasilitator
+          Pantau Peserta
         </Link>
       </div>
 
@@ -146,7 +146,7 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
                   onChange={(e) => { void selectParticipant(e.target.value); }}
                 >
                   {participants.length === 0 ? (
-                    <option value="">Belum ada peserta binaan</option>
+                    <option value="">Belum ada peserta</option>
                   ) : (
                     participants.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -202,7 +202,7 @@ export function SkillAssessmentForm({ indicators, participants, initialParticipa
 
               <div className="space-y-1.5">
                 <label className="block text-sm font-bold">
-                  Catatan Fasilitator
+                  Catatan Penilai
                 </label>
                 <Textarea
                   value={notes}

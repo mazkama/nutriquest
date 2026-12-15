@@ -49,3 +49,14 @@ export const createParticipantCodeSchema = z.object({
     errorMap: () => ({ message: "Pilih kelompok usia balita" }),
   }),
 });
+
+export const registerParticipantSchema = z.object({
+  fullName: z.string().trim().min(2, "Nama minimal 2 huruf").max(40, "Nama maksimal 40 huruf"),
+  toddlerAgeGroup: z.enum(["1-2_tahun", "2-3_tahun", "3-5_tahun"], {
+    errorMap: () => ({ message: "Pilih kelompok usia balita" }),
+  }),
+});
+
+export const loginTokenSchema = z.object({
+  token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, "Tautan QR tidak valid"),
+});

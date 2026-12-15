@@ -60,7 +60,7 @@ export default function FacilitatorParticipantDetailPage() {
               Peserta Tidak Ditemukan
             </h1>
             <Link
-              href="/facilitator"
+              href="/admin/monitor"
               className={buttonVariants({ variant: "primary", size: "md" })}
             >
               Kembali ke Daftar Peserta
@@ -78,7 +78,7 @@ export default function FacilitatorParticipantDetailPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/facilitator"
+            href="/admin/monitor"
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
             <ArrowLeft className="h-4 w-4" />
@@ -86,7 +86,7 @@ export default function FacilitatorParticipantDetailPage() {
           </Link>
 
           <Link
-            href="/assessment/skills"
+            href={`/assessment/skills?participant=${params.id}`}
             className={buttonVariants({ variant: "primary", size: "sm" })}
           >
             <CheckSquare className="h-4 w-4" />

@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-export default function FacilitatorDashboardPage() {
+export default function ParticipantMonitorPage() {
   const [participants, setParticipants] = React.useState<StaffParticipantSummary[]>(
     []
   );
@@ -63,14 +63,14 @@ export default function FacilitatorDashboardPage() {
           <div className="space-y-1.5">
             <Badge variant="orange">
               <Users className="h-3.5 w-3.5" />
-              Portal Fasilitator
+              Pantau Peserta
             </Badge>
             <h1 className="text-2xl sm:text-3xl font-black text-[#26352B]">
-              Pemantauan Peserta Binaan
+              Pantau Peserta
             </h1>
             <p className="text-sm sm:text-base font-semibold text-[#5A6D60]">
-              Pantau progres game, hasil Pre/Post-Test, dan isi penilaian
-              keterampilan praktis peserta binaan Anda.
+              Peserta kini mendaftar sendiri. Pantau progres game, hasil pre/post-test,
+              dan isi penilaian keterampilan bila ada pendampingan langsung.
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export default function FacilitatorDashboardPage() {
               onClick={() =>
                 exportParticipantsToPdf(
                   rowsForExport,
-                  "Laporan Fasilitator NutriQuest"
+                  "Laporan Peserta NutriQuest"
                 )
               }
             >
@@ -106,7 +106,7 @@ export default function FacilitatorDashboardPage() {
               onClick={() =>
                 exportParticipantsToExcel(
                   rowsForExport,
-                  "laporan-fasilitator-nutriquest.xlsx"
+                  "laporan-peserta-nutriquest.xlsx"
                 )
               }
             >
@@ -123,9 +123,9 @@ export default function FacilitatorDashboardPage() {
           <CardHeader>
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <CardTitle>Daftar Peserta Ditugaskan ({filtered.length})</CardTitle>
+                <CardTitle>Semua Peserta ({filtered.length})</CardTitle>
                 <CardDescription>
-                  Hanya peserta yang ditugaskan kepada Anda yang ditampilkan.
+                  Semua ibu yang sudah mendaftar, baik daftar sendiri maupun dibuatkan kode.
                 </CardDescription>
               </div>
               <div className="relative w-full sm:w-72">
@@ -142,8 +142,8 @@ export default function FacilitatorDashboardPage() {
           <CardContent className="overflow-x-auto">
             <ParticipantCardList className="md:hidden" participants={filtered} actions={(p) => (
               <>
-                <Link href={`/facilitator/participants/${p.id}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>Detail</Link>
-                <Link href="/assessment/skills" className={buttonVariants({ variant: "outline", size: "sm" })}>Evaluasi</Link>
+                <Link href={`/admin/monitor/${p.id}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>Detail</Link>
+                <Link href={`/assessment/skills?participant=${p.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Evaluasi</Link>
               </>
             )} />
             <table className="hidden w-full min-w-[640px] text-left text-sm md:table">
@@ -182,7 +182,7 @@ export default function FacilitatorDashboardPage() {
                     </td>
                     <td className="py-3.5"><div className="flex flex-wrap gap-2">
                       <Link
-                        href={`/facilitator/participants/${p.id}`}
+                        href={`/admin/monitor/${p.id}`}
                         className={buttonVariants({
                           variant: "secondary",
                           size: "sm",
@@ -191,7 +191,7 @@ export default function FacilitatorDashboardPage() {
                         Detail
                       </Link>
                       <Link
-                        href="/assessment/skills"
+                        href={`/assessment/skills?participant=${p.id}`}
                         className={buttonVariants({
                           variant: "outline",
                           size: "sm",

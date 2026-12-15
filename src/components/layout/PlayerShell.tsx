@@ -12,6 +12,7 @@ import {
   LogOut,
   Sparkles,
   Trophy,
+  UserRound,
 } from "lucide-react";
 import { logoutAction } from "@/features/auth/actions";
 import type { getPlayerProgressSnapshotAction } from "@/features/game/actions";
@@ -62,7 +63,7 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
     return <LoadingScreen />;
   }
 
-  // Admin and facilitator get the sidebar/bottom-nav staff layout.
+  // Admin gets the sidebar/bottom-nav staff layout.
   if (profile.role !== "participant") return <StaffShell profile={profile}>{children}</StaffShell>;
 
   const nav = PLAYER_NAV;
@@ -120,6 +121,17 @@ export function PlayerShell({ children, snapshot, preTest, postTest }: {
                 </Badge>
               </Tip>
             )}
+            <Tip text="Profil dan Kartu Peserta (kode & QR untuk masuk lagi)." side="bottom">
+              <Link href="/profil" aria-label="Profil dan kartu peserta"
+                className={cn(
+                  "inline-flex h-9 w-9 items-center justify-center rounded-full border-2 transition-colors",
+                  pathname.startsWith("/profil")
+                    ? "border-[#2F7A48] bg-[#2F7A48] text-white"
+                    : "border-[#A8D5A2] bg-white text-[#2F7A48] hover:bg-[#EAF3E7]"
+                )}>
+                <UserRound className="h-4 w-4" />
+              </Link>
+            </Tip>
             <Tip text="Buka panduan cepat untuk halaman ini." side="bottom">
               <button type="button" onClick={openQuickGuide} aria-label="Bantuan halaman ini"
                 className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-[#A8D5A2] bg-white text-[#2F7A48] transition-colors hover:bg-[#EAF3E7]">

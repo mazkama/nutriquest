@@ -13,8 +13,7 @@
 erDiagram
     profiles ||--o{ sessions : "login"
     profiles ||--o| participants : "akun peserta"
-    profiles ||--o{ facilitator_participants : "membina"
-    participants ||--o{ facilitator_participants : "dibina"
+    participants ||--o| participant_login_tokens : "QR masuk"
     levels ||--o{ game_scenarios : ""
     levels ||--o{ questions : ""
     game_scenarios ||--o{ questions : ""
@@ -42,11 +41,12 @@ erDiagram
 
 | Tabel | Isi | Catatan |
 |---|---|---|
-| `profiles` | Semua akun: `full_name`, `email` (unik, tanpa beda huruf besar/kecil), `password_hash`, `role` (`participant`/`facilitator`/`admin`) | Peserta memakai email buatan `<kode>@peserta.nutriquest.local` dan `password_hash = 'kode-peserta'` (penanda, bukan hash), sehingga tidak bisa login lewat form email. |
+| `profiles` | Semua akun: `full_name`, `email` (unik, tanpa beda huruf besar/kecil), `password_hash`, `role` (`participant`/`facilitator`/`admin`; `facilitator` sudah tidak dipakai dan tidak bisa login) | Peserta memakai email buatan `<kode>@peserta.nutriquest.local` dan `password_hash = 'kode-peserta'` (penanda, bukan hash), sehingga tidak bisa login lewat form email. |
 | `sessions` | `token_hash` (sha256 token cookie), `profile_id`, `expires_at` | Token asli tidak pernah disimpan. Sesi kedaluwarsa dibersihkan otomatis. |
 | `password_resets` | Token pemulihan kata sandi | Sisa fitur lama; saat ini admin mengganti kata sandi langsung. |
 | `participants` | `participant_code` (unik, `NQ-XXXXXX`), `toddler_age_group` (`1-2_tahun`/`2-3_tahun`/`3-5_tahun`) | Satu baris per akun peserta. Tidak ada data pribadi anak. |
-| `facilitator_participants` | Pasangan fasilitator–peserta | Membatasi peserta yang bisa dilihat dan dinilai fasilitator. |
+| `participant_login_tokens` | `participant_id` (PK), `token` (unik, 43 karakter base64url), `created_at` | Token QR untuk `/masuk/<token>`. Terpisah dari kode agar bisa diganti tanpa mengubah kode. Dibuat saat daftar, atau saat profil pertama dibuka untuk akun lama. |
+| `facilitator_participants` | Pasangan fasilitator–peserta | Sisa peran fasilitator; tidak dipakai lagi. Tabel dibiarkan agar database lama tetap cocok. |
 
 ### Game
 
@@ -74,7 +74,7 @@ erDiagram
 | `assessment_sessions` | Hasil satu tes: `total_score` (0–100), `correct_count`, `total_questions`, `completed_at` | Aplikasi hanya mengizinkan satu pre-test dan satu post-test per peserta. Jika data lama berisi lebih dari satu, laporan memakai yang **pertama**. |
 | `assessment_answers` | Jawaban per soal | |
 | `skill_indicators` | Indikator keterampilan: `max_scale` (2–10), `scale_labels` JSON | |
-| `skill_assessments`, `skill_assessment_items` | Penilaian fasilitator dan skor per indikator | Nama dan skala indikator disalin ke item, agar riwayat tetap benar walau indikator diubah kemudian. |
+| `skill_assessments`, `skill_assessment_items` | Penilaian keterampilan dan skor per indikator. `facilitator_id` berisi id penilai (kini admin). | Nama dan skala indikator disalin ke item, agar riwayat tetap benar walau indikator diubah kemudian. |
 
 ### Konten dan sistem
 
@@ -82,13 +82,13 @@ erDiagram
 |---|---|
 | `educational_materials` | Artikel: `slug`, `title`, `summary`, `content`, `category`, `source_reference`, `is_published` |
 | `illustrations` | Gambar yang diunggah admin (PNG/JPEG/WebP, ≤ 2 MB) sebagai BLOB |
-| `app_settings` | Pasangan kunci–nilai, termasuk penanda seed |
+| `app_settings` | Pasangan kunci–nilai: penanda seed, serta `post_test_min_rounds` (bawaan 2) dan `post_test_delay_hours` (bawaan 24) untuk syarat post-test |
 
 ## Aturan hapus
 
 - Menghapus **akun peserta** menghapus semua datanya secara berantai (sesi game, jawaban, progres, lencana, tes, penilaian, menu).
 - Menghapus **konten** dari admin: jika konten masih dirujuk data peserta (misalnya soal yang sudah dijawab atau bahan pangan yang dipakai di menu), aplikasi tidak menghapusnya tetapi menonaktifkannya (`is_active = 0`, atau `is_published = 0` untuk materi).
-- **Fasilitator** yang sudah membuat penilaian keterampilan tidak bisa dihapus (`skill_assessments.facilitator_id` tanpa cascade).
+- **Penilai** (admin atau fasilitator lama) yang sudah membuat penilaian keterampilan tidak bisa dihapus (`skill_assessments.facilitator_id` tanpa cascade).
 
 ## Mengubah skema
 

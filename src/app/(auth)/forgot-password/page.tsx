@@ -8,8 +8,8 @@ export default function ForgotPasswordPage() {
       <Card className="w-full max-w-md">
         <CardHeader><CardTitle>Lupa kata sandi</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <p>Fasilitator dan admin: hubungi administrator NutriQuest. Admin dapat membuat kata sandi baru untuk akun Anda di menu Peserta &amp; Peran.</p>
-          <p>Peserta (ibu): tidak memakai kata sandi. Jika kode peserta hilang, tanyakan kepada fasilitator Anda.</p>
+          <p>Admin: hubungi administrator NutriQuest lainnya. Admin dapat membuat kata sandi baru untuk akun Anda di menu Peserta &amp; Peran.</p>
+          <p>Peserta (ibu): tidak memakai kata sandi. Kode dan QR ada di Kartu Peserta (menu Profil). Jika kode hilang dan Ibu sudah keluar dari akun, hubungi admin, atau daftar baru.</p>
           <Link href="/login" className={buttonVariants({ variant: "outline" })}>Kembali ke Masuk</Link>
         </CardContent>
       </Card>

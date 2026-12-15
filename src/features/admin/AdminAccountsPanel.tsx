@@ -3,7 +3,7 @@
 import * as React from "react";
 import { KeyRound, Search, Trash2, UserPlus } from "lucide-react";
 import {
-  assignFacilitatorParticipantAction, createStaffAccountAction, deleteUserAction, getAdminUsersAction,
+  createStaffAccountAction, deleteUserAction, getAdminUsersAction,
   setUserPasswordAction, updateUserRoleAction,
 } from "@/features/admin/actions";
 import { ParticipantCodeCreator } from "@/features/auth/ParticipantCodeCreator";
@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { FeedbackBanner } from "@/components/ui/toast-banner";
 import { cn, ROLE_LABELS } from "@/lib/utils";
-import type { StaffParticipantSummary, UserRole } from "@/types";
+import type { UserRole } from "@/types";
 
 type Account = NonNullable<Awaited<ReturnType<typeof getAdminUsersAction>>["data"]>[number];
 type Notice = { ok: boolean; message: string } | null;
@@ -43,8 +43,8 @@ function StaffAccountForm({ created }: { created: () => void }) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-1.5"><UserPlus className="h-5 w-5 text-[#2F7A48]" />Buat akun staf
-          <HelpTip text="Akun untuk fasilitator atau admin baru. Mereka masuk lewat tab Fasilitator / Admin dengan email dan kata sandi ini." />
+        <CardTitle className="flex items-center gap-1.5"><UserPlus className="h-5 w-5 text-[#2F7A48]" />Buat akun admin
+          <HelpTip text="Akun untuk admin baru. Masuk lewat tab Admin dengan email dan kata sandi ini." />
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -57,11 +57,7 @@ function StaffAccountForm({ created }: { created: () => void }) {
           <FieldLabel label="Kata sandi awal" help="Minimal 8 karakter. Berikan langsung kepada pemilik akun.">
             <Input name="password" type="text" minLength={8} required autoComplete="off" />
           </FieldLabel>
-          <FieldLabel label="Peran" help="Fasilitator mendampingi peserta. Admin bisa mengelola semua konten dan akun.">
-            <Select name="role" defaultValue="facilitator">
-              <option value="facilitator">Fasilitator</option><option value="admin">Administrator</option>
-            </Select>
-          </FieldLabel>
+          <input type="hidden" name="role" value="admin" />
           <div className="sm:col-span-2"><Button type="submit" disabled={busy}>{busy ? "Membuat..." : "Buat akun"}</Button></div>
         </form>
       </CardContent>
@@ -99,7 +95,8 @@ function AccountEditor({ account, isSelf, changed, removed }: {
       <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
         <FieldLabel label="Peran" help="Mengubah peran akan mengeluarkan akun dari sesinya. Akun yang sedang Anda pakai tetap admin.">
           <Select value={role} onChange={(event) => setRole(event.target.value as UserRole)} disabled={isSelf}>
-            <option value="participant">Peserta</option><option value="facilitator">Fasilitator</option><option value="admin">Administrator</option>
+            <option value="participant">Peserta</option><option value="admin">Administrator</option>
+            {account.role === "facilitator" ? <option value="facilitator" disabled>Fasilitator (nonaktif)</option> : null}
           </Select>
         </FieldLabel>
         <Button type="button" variant="outline" disabled={busy || isSelf || role === account.role}
@@ -144,18 +141,14 @@ function AccountEditor({ account, isSelf, changed, removed }: {
   );
 }
 
-export function AdminAccountsPanel({ initialUsers, participants, currentUserId }: {
+export function AdminAccountsPanel({ initialUsers, currentUserId }: {
   initialUsers: Account[];
-  participants: StaffParticipantSummary[];
   currentUserId?: string;
 }) {
   const [users, setUsers] = React.useState(initialUsers);
   const [selectedId, setSelectedId] = React.useState(initialUsers[0]?.id ?? "");
   const [query, setQuery] = React.useState("");
   const [roleFilter, setRoleFilter] = React.useState<"all" | UserRole>("all");
-  const [facilitatorId, setFacilitatorId] = React.useState("");
-  const [participantId, setParticipantId] = React.useState("");
-  const [assignNotice, setAssignNotice] = React.useState<Notice>(null);
 
   const refresh = React.useCallback(async () => {
     const result = await getAdminUsersAction();
@@ -167,7 +160,6 @@ export function AdminAccountsPanel({ initialUsers, participants, currentUserId }
     && (!q || user.fullName.toLowerCase().includes(q) || user.email.toLowerCase().includes(q)
       || (user.participantCode ?? "").toLowerCase().includes(q)));
   const selected = users.find((user) => user.id === selectedId);
-  const facilitators = users.filter((user) => user.role === "facilitator");
 
   return (
     <div className="space-y-5">
@@ -192,7 +184,7 @@ export function AdminAccountsPanel({ initialUsers, participants, currentUserId }
                 </div>
                 <Select aria-label="Filter peran" className="w-28 shrink-0" value={roleFilter} onChange={(event) => setRoleFilter(event.target.value as "all" | UserRole)}>
                   <option value="all">Semua</option><option value="participant">Peserta</option>
-                  <option value="facilitator">Fasilitator</option><option value="admin">Admin</option>
+                  <option value="admin">Admin</option>
                 </Select>
               </div>
               <ul className="max-h-[60vh] space-y-1.5 overflow-y-auto pr-1">
@@ -222,29 +214,6 @@ export function AdminAccountsPanel({ initialUsers, participants, currentUserId }
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-1.5">Tugaskan peserta ke fasilitator
-            <HelpTip text="Fasilitator hanya melihat dan menilai peserta yang ditugaskan kepadanya. Kode yang dibuat fasilitator otomatis tertugaskan." />
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <Notice notice={assignNotice} />
-          <div className="grid gap-3 md:grid-cols-3">
-            <Select aria-label="Fasilitator" value={facilitatorId} onChange={(event) => setFacilitatorId(event.target.value)}>
-              <option value="">Pilih fasilitator</option>
-              {facilitators.map((user) => <option key={user.id} value={user.id}>{user.fullName}</option>)}
-            </Select>
-            <Select aria-label="Peserta" value={participantId} onChange={(event) => setParticipantId(event.target.value)}>
-              <option value="">Pilih peserta</option>
-              {participants.map((p) => <option key={p.id} value={p.id}>{p.fullName} · {p.participantCode}</option>)}
-            </Select>
-            <Button variant="secondary" disabled={!participantId || !facilitatorId} onClick={async () => {
-              setAssignNotice(await assignFacilitatorParticipantAction({ participantId, facilitatorId }));
-            }}>Tugaskan</Button>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

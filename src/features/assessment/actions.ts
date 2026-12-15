@@ -55,8 +55,11 @@ export async function submitKnowledgeAssessmentAction(input: unknown): Promise<{
   }
   if (assessmentType === "post_test") {
     if (flow.hasPostTest) return { ok: false, message: "Post-test sudah dikerjakan." };
-    if (!flow.hasPreTest || !flow.levelsDone) {
-      return { ok: false, message: "Post-test terbuka setelah pre-test dan kelima level selesai." };
+    if (!flow.postTestOpen) {
+      return {
+        ok: false,
+        message: `Post-test terbuka setelah pre-test, ${flow.settings.minRounds} putaran penuh kelima misi, dan ${flow.settings.delayHours} jam sejak putaran pertama selesai.`,
+      };
     }
   }
   const bank = getKnowledgeBank(assessmentType);

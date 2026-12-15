@@ -54,10 +54,10 @@ export default function SplashPage() {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              href="/login"
+              href="/register"
               className={buttonVariants({ variant: "primary", size: "lg" })}
             >
-              Mulai Bermain
+              Daftar &amp; Mulai Bermain
               <ArrowRight className="h-5 w-5" />
             </Link>
             <Link

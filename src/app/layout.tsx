@@ -7,7 +7,7 @@ import { NavigationProgress } from "@/components/layout/NavigationProgress";
 export const metadata: Metadata = {
   title: "NutriQuest — Petualangan Piring Sehat",
   description:
-    "Game edukasi gizi balita usia 1–5 tahun untuk ibu, fasilitator, dan tenaga kesehatan.",
+    "Game edukasi gizi balita usia 1–5 tahun untuk ibu dan keluarga.",
   manifest: "/manifest.webmanifest",
 };
 

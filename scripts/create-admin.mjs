@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Create (or reset the password of) a staff account in the NutriQuest SQLite database.
 // Usage:
-//   node scripts/create-admin.mjs <email> "<Nama Lengkap>" [admin|facilitator]
+//   node scripts/create-admin.mjs <email> "<Nama Lengkap>"
 // The password is read from NUTRIQUEST_ADMIN_PASSWORD, or asked interactively (hidden).
 import { randomBytes, randomUUID, scrypt } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -10,9 +10,10 @@ import { createInterface } from "node:readline";
 import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 
-const [email, fullName, role = "admin"] = process.argv.slice(2);
-if (!email || !fullName || !["admin", "facilitator"].includes(role) || !/^\S+@\S+\.\S+$/.test(email)) {
-  console.error('Pemakaian: node scripts/create-admin.mjs <email> "<Nama Lengkap>" [admin|facilitator]');
+const [email, fullName] = process.argv.slice(2);
+const role = "admin"; // the facilitator role was retired
+if (!email || !fullName || !/^\S+@\S+\.\S+$/.test(email)) {
+  console.error('Pemakaian: node scripts/create-admin.mjs <email> "<Nama Lengkap>"');
   process.exit(1);
 }
 

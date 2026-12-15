@@ -1,6 +1,10 @@
 import { redirect } from "next/navigation";
+import { ROLE_HOME } from "@/lib/auth/routes";
+import { getServerAuthContext } from "@/lib/auth/session";
+import { RegisterForm } from "@/features/auth/RegisterForm";
 
-// Participants now join with a code created by a facilitator (see /login), so self-registration is closed.
-export default function RegisterPage() {
-  redirect("/login");
+export default async function RegisterPage() {
+  const session = await getServerAuthContext();
+  if (session) redirect(ROLE_HOME[session.role]);
+  return <RegisterForm />;
 }

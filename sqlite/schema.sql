@@ -29,6 +29,14 @@ CREATE TABLE IF NOT EXISTS participants (
   toddler_age_group TEXT CHECK (toddler_age_group IN ('1-2_tahun','2-3_tahun','3-5_tahun'))
 ) STRICT;
 
+-- Long secret behind a participant's QR login link. Kept readable so the card can be shown again;
+-- it grants the same access as the participant code, and can be replaced from the profile page.
+CREATE TABLE IF NOT EXISTS participant_login_tokens (
+  participant_id TEXT PRIMARY KEY REFERENCES participants(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL
+) STRICT;
+
 CREATE TABLE IF NOT EXISTS facilitator_participants (
   facilitator_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   participant_id TEXT NOT NULL REFERENCES participants(id) ON DELETE CASCADE,
