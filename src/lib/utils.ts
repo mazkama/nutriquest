@@ -75,7 +75,7 @@ export const EDUCATION_CATEGORY_LABELS: Record<EducationCategory, string> = {
 
 export const ROLE_LABELS: Record<UserRole, string> = {
   participant: "Peserta (Ibu)",
-  facilitator: "Fasilitator",
+  facilitator: "Fasilitator (nonaktif)",
   admin: "Administrator",
 };
 

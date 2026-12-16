@@ -2,12 +2,7 @@ import { z } from "zod";
 
 export const updateUserRoleSchema = z.object({
   profileId: z.string().min(1),
-  role: z.enum(["participant", "facilitator", "admin"]),
-});
-
-export const assignFacilitatorSchema = z.object({
-  facilitatorId: z.string().min(1, "Pilih fasilitator"),
-  participantId: z.string().min(1, "Pilih peserta"),
+  role: z.enum(["participant", "admin"]),
 });
 
 export const updateLevelConfigSchema = z.object({
@@ -231,10 +226,15 @@ export const createStaffAccountSchema = z.object({
   fullName: z.string().trim().min(2, "Nama minimal 2 karakter").max(120),
   email: z.string().trim().toLowerCase().max(254).email("Masukkan email yang valid"),
   password: z.string().min(8, "Kata sandi minimal 8 karakter").max(128),
-  role: z.enum(["facilitator", "admin"]),
+  role: z.enum(["admin"]),
 });
 
 export const setPasswordSchema = z.object({
   profileId: z.string().min(1),
   password: z.string().min(8, "Kata sandi minimal 8 karakter").max(128),
+});
+
+export const flowSettingsSchema = z.object({
+  minRounds: z.coerce.number().int("Isi angka bulat").min(1, "Minimal 1 putaran").max(5, "Maksimal 5 putaran"),
+  delayHours: z.coerce.number().int("Isi angka bulat").min(0, "Minimal 0 jam").max(168, "Maksimal 168 jam (7 hari)"),
 });

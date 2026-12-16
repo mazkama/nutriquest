@@ -145,3 +145,49 @@ Menunggu pemilik: materi dan soal resmi tervalidasi (28 penanda DRAFT di `src/da
 - Penilaian `evaluateDailyMenu` (engine.ts): makan utama 4×5 poin (pokok/lauk/sayur/buah), selingan 20 jika ada buah/protein, 10 jika hanya pokok. Lulus 60. Server menghitung ulang dari kategori di DB; cek pre-test ditambahkan.
 - 21 makanan lokal baru (`EXTRA_FOOD_ITEMS`, ilustrasi `emoji:`), seed sekali lewat key `extra_foods_v1`; deskripsi [DRAFT] perlu ditinjau ahli gizi. Food Hunter tetap pakai makanan awal.
 - Hasil, pre-test, dan post-test sekarang lebar penuh; state terkunci memakai `LockedPanel` (3 langkah). Warna selisih nilai: hijau naik, oranye turun.
+
+## Rilis
+- Tag `v1.0.0` = commit `2c7f1c6` (main setelah PR #5), di-push 15 Des 2026. Titik rollback sebelum refaktor akses terbuka.
+
+## Akses terbuka + alur 3 tahap (15 Des 2026, branch `feature/open-access`, LOKAL saja, belum di-push)
+Keputusan pemilik:
+- Peserta daftar sendiri (nama + usia balita) dan langsung dapat kode login + Kartu Peserta ber-QR. Tanpa PIN.
+- QR berisi link dengan token panjang terpisah dari kode; bisa dibuat ulang di Profil. Peserta lama tetap masuk dengan kodenya.
+- Peran fasilitator dihapus (akun lama dinonaktifkan, data tetap). Penilaian keterampilan pindah ke admin.
+- Alur: pre-test -> rangkaian game (5 misi) -> post-test -> hasil.
+- Post-test terbuka jika 2 putaran penuh (tiap misi selesai >= 2x) DAN 24 jam setelah pertama kali menamatkan kelima misi. Angka bisa diubah admin.
+Task:
+- [x] A1 Daftar sendiri + kode otomatis + batas percobaan (daftar & login kode)
+- [x] A2 Kartu Peserta: QR login (`/masuk/<token>`), unduh kartu, buat QR baru; halaman Profil
+- [x] A3 Halaman login/landing: ajakan daftar, petunjuk scan QR
+- [x] B1 Syarat post-test di server (putaran + jeda); pengaturan admin dikerjakan di C2
+- [x] B2 Beranda 3 tahap + info putaran di peta game + kartu post-test terkunci dengan jadwal
+- [x] C1 Hapus peran fasilitator (rute, menu, login, akun admin), nonaktifkan akun lama
+- [x] C2 Detail peserta + penilaian keterampilan di admin + form Syarat Post-Test di Konfigurasi
+- [x] D  Uji lengkap di lokal (desktop + HP), docs/panduan diperbarui
+Status: SIAP UJI COBA di localhost:3000 (sudah commit lokal, belum push). Push/PR hanya jika pemilik minta.
+Catatan teknis:
+- Tabel baru `participant_login_tokens` (dibuat otomatis saat DB dibuka). Kunci `app_settings`: `post_test_min_rounds`, `post_test_delay_hours`.
+- Fasilitator: login ditolak, sesi lama diabaikan (filter di `session.ts`), `/facilitator/*` -> `/admin/monitor`. Halaman fasilitator dipindah ke `/admin/monitor` dan `/admin/monitor/[id]`.
+- `/assessment/skills` khusus admin; `skill_assessments.facilitator_id` kini berisi id admin.
+- Batas percobaan di memori per IP (`src/lib/auth/rate-limit.ts`): daftar 5/jam, login kode 10/10 mnt, admin 10/10 mnt, QR 20/10 mnt. Reset saat server restart.
+- `NUTRIQUEST_APP_URL` dipakai untuk link QR; kalau kosong pakai header host. Di produksi pastikan diisi `https://nutriquest.my.id`.
+- `create-admin.mjs` kini hanya membuat admin.
+Hasil uji (salinan DB, server 3100, Chrome headless):
+- Daftar -> /profil?baru=1, kartu + QR tampil; login QR (konfirmasi), token salah ditolak, Buat QR Baru membatalkan QR lama; login kode; /register saat login -> /dashboard.
+- Pre-test belum -> /game dialihkan; putaran 1 -> peta menandai "Main Putaran 2"; putaran 2 -> post-test masih terkunci dengan jam WIB; geser waktu 25 jam -> terbuka; post-test dikerjakan -> Hasil.
+- Admin: login fasilitator ditolak, sesi fasilitator lama -> /login; /facilitator -> /admin/monitor; penilaian keterampilan tersimpan; ubah jeda 48 jam -> post-test terkunci lagi; nilai di luar batas ditolak.
+- Overflow 0 di HP (390px) untuk semua halaman yang diuji; konsol bersih (selain favicon 404 lama). Perbaikan selama uji: peringatan React di form login (tambah key), kartu profil desktop, teks "ditugaskan".
+- tsc bersih (selain tipe `.next` lama yang hilang saat dev jalan ulang), lint bersih, npm test 19 lulus.
+Sisa sebelum rilis: pemilik uji coba manual; isi NUTRIQUEST_APP_URL di server; ganti password admin123 produksi.
+
+
+## Alur branch dan rilis (sejak 15 Des 2026)
+- `feature/<nama>` (atau `fix/<nama>`) dari `staging` -> PR ke `staging` -> auto deploy ke server uji coba `uji.nutriquest.my.id` (port 2614, pm2 `nutriquest-uji`, data `/www/nutriquest-uji-data`, DB terpisah dan mulai kosong).
+- Klien setuju -> PR `staging` -> `main` -> auto deploy produksi `nutriquest.my.id` (port 2613). Beri tag versi (`v1.1.0`, dst.) setelah rilis.
+- Job `deploy-staging` di `.github/workflows/ci-cd.yml` memakai GitHub environment `staging` (secret SSH sama, dibatasi ke branch `staging`).
+- Persiapan server uji coba (sekali): Cloudflare hostname, folder + `.env.production.local`, checkout `/www/wwwroot/nutriquest-uji`, admin pertama. Panduan server tidak disimpan di repo.
+- [x] Push `feature/open-access` + `staging` (15 Des 2026)
+- [x] Server uji coba `uji.nutriquest.my.id` jalan memakai salinan DB produksi; klien setuju (16 Des 2026)
+- [ ] PR `feature/open-access` -> `main` (langsung, tanpa lewat staging karena CI staging belum disiapkan); merge oleh pemilik = auto deploy produksi
+- [ ] Setelah rilis: cek NUTRIQUEST_APP_URL produksi, ganti password admin bawaan, tag `v1.1.0`

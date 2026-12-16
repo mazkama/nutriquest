@@ -21,10 +21,9 @@ const RULES: GuideRule[] = [
     "Arahkan kursor ke ikon ? untuk membaca penjelasan sebuah tombol atau kolom.",
   ] } },
   { match: is("/admin/participants"), roles: ["admin"], guide: { id: "admin-participants", title: "Mengelola peserta dan akun", steps: [
-    "Buat kode peserta: isi inisial dan usia balita, lalu berikan kodenya kepada ibu.",
-    "Buat akun fasilitator atau admin baru di bagian Akun Staf, lengkap dengan email dan kata sandi awal.",
-    "Pilih akun di daftar untuk mengubah peran, mengganti kata sandi staf, atau menghapus akun.",
-    "Tugaskan peserta ke fasilitator agar fasilitator bisa melihat dan menilai peserta itu.",
+    "Peserta kini mendaftar sendiri. Buat kode di sini hanya untuk ibu yang perlu dibantu.",
+    "Buat akun admin baru di bagian Buat Akun Admin, lengkap dengan email dan kata sandi awal.",
+    "Pilih akun di daftar untuk mengubah peran, mengganti kata sandi admin, atau menghapus akun.",
     "Menghapus peserta juga menghapus seluruh nilai dan menunya. Pastikan laporan sudah diekspor.",
   ] } },
   { match: is("/admin/reports"), roles: ["admin"], guide: { id: "admin-reports", title: "Laporan", steps: [
@@ -49,26 +48,25 @@ const RULES: GuideRule[] = [
   { match: is("/admin/assessments"), roles: ["admin"], guide: { id: "admin-assessments", title: "Instrumen asesmen", steps: [
     "Bank soal dipakai untuk pre-test dan post-test. Pilih jenis Pre-Test, Post-Test, atau keduanya.",
     "Tandai satu jawaban benar untuk setiap soal. Bobot menentukan kontribusi soal ke nilai.",
-    "Indikator keterampilan adalah checklist yang diisi fasilitator saat observasi.",
+    "Indikator keterampilan adalah checklist yang diisi admin saat observasi pendampingan.",
     "Hindari mengubah soal setelah sesi berjalan agar nilai pre-test dan post-test tetap sebanding.",
   ] } },
   { match: is("/admin/settings"), roles: ["admin"], guide: { id: "admin-settings", title: "Konfigurasi", steps: [
-    "Halaman ini menampilkan informasi konfigurasi dan keamanan aplikasi.",
+    "Atur syarat post-test: jumlah putaran game dan jeda waktu sejak putaran pertama selesai.",
+    "Bagian bawah menampilkan informasi konfigurasi dan keamanan aplikasi.",
   ] } },
 
-  // Facilitator (and admin visiting facilitator pages)
-  { match: is("/facilitator"), roles: ["facilitator", "admin"], guide: { id: "facilitator-home", title: "Portal fasilitator", steps: [
-    "Sebelum sesi: buat satu kode peserta per ibu di bagian Buat Kode Peserta.",
-    "Berikan kode kepada ibu. Ibu masuk lewat tab Peserta di halaman Masuk.",
-    "Pantau progres level, nilai pre-test, dan nilai post-test di tabel peserta. Klik Detail untuk menu dan riwayat.",
-    "Setelah ibu menyelesaikan permainan, klik Nilai Keterampilan untuk mengisi checklist observasi.",
+  // Admin: monitoring participants and skill observation
+  { match: is("/admin/monitor"), roles: ["admin"], guide: { id: "monitor", title: "Pantau peserta", steps: [
+    "Peserta mendaftar sendiri dan langsung mendapat kode serta Kartu Peserta ber-QR.",
+    "Pantau progres misi, nilai pre-test, dan nilai post-test di tabel. Klik Detail untuk menu dan riwayat.",
+    "Bila ada pendampingan langsung, klik Nilai Keterampilan untuk mengisi checklist observasi.",
     "Unduh laporan lewat tombol PDF atau Excel.",
   ] } },
-  { match: under("/facilitator/participants"), roles: ["facilitator", "admin"], guide: { id: "facilitator-detail", title: "Detail peserta", steps: [
-    "Lihat progres lima level, nilai pre-test dan post-test, rencana menu, dan riwayat penilaian.",
-    "Tinjau menu ibu bersama-sama dan beri masukan bila ada pilihan yang perlu disesuaikan.",
+  { match: under("/admin/monitor"), roles: ["admin"], guide: { id: "monitor-detail", title: "Detail peserta", steps: [
+    "Lihat progres misi, nilai pre-test dan post-test, rencana menu, dan riwayat penilaian.",
   ] } },
-  { match: is("/assessment/skills"), roles: ["facilitator", "admin"], guide: { id: "skills", title: "Penilaian keterampilan", steps: [
+  { match: is("/assessment/skills"), roles: ["admin"], guide: { id: "skills", title: "Penilaian keterampilan", steps: [
     "Pilih peserta yang akan dinilai.",
     "Beri skor setiap indikator berdasarkan pengamatan selama permainan.",
     "Tambahkan catatan pendampingan bila perlu, lalu simpan. Penilaian bisa diisi lebih dari sekali.",
@@ -77,12 +75,14 @@ const RULES: GuideRule[] = [
   // Participant
   { match: is("/dashboard"), roles: ["participant"], guide: { id: "participant-home", title: "Cara bermain", steps: [
     "Ikuti tombol hijau besar: tombol itu selalu menunjukkan langkah berikutnya.",
-    "Urutannya: pre-test, lima level petualangan, post-test, lalu hasil akhir.",
-    "Simpan kode peserta Ibu agar bisa melanjutkan dari HP lain.",
+    "Urutannya: pre-test, rangkaian game (kelima misi dimainkan 2 putaran), post-test, lalu hasil akhir.",
+    "Post-test terbuka setelah 2 putaran dan jeda 1 hari, supaya terlihat apa yang benar-benar Ibu ingat.",
+    "Simpan Kartu Peserta (tombol profil di kanan atas) agar bisa masuk lagi lewat kode atau scan QR.",
   ] } },
   { match: is("/game"), roles: ["participant"], guide: { id: "game-map", title: "Peta petualangan", steps: [
-    "Level terbuka satu per satu. Selesaikan level sebelumnya untuk membuka level berikutnya.",
-    "Setiap level yang selesai memberi Koin Nutri. Level boleh dimainkan ulang untuk latihan.",
+    "Misi terbuka satu per satu. Selesaikan misi sebelumnya untuk membuka misi berikutnya.",
+    "Setelah kelima misi selesai, mainkan ulang semuanya sekali lagi (putaran 2). Misi yang perlu dimainkan diberi tanda oranye.",
+    "Koin Nutri hanya didapat saat misi pertama kali selesai.",
   ] } },
   { match: is("/game/kenali-balita"), roles: ["participant"], guide: { id: "lv1", title: "Level 1: Kenali Balitaku", steps: [
     "Baca kartu profil balita: usia, kebiasaan makan, kesukaan, dan kesulitan makannya.",
@@ -99,7 +99,7 @@ const RULES: GuideRule[] = [
   ] } },
   { match: is("/game/solve-challenge"), roles: ["participant"], guide: { id: "lv4", title: "Level 4: Solve the Challenge", steps: [
     "Baca kasus masalah makan balita.",
-    "Pilih solusi terbaik, lalu diskusikan pembahasannya bersama fasilitator.",
+    "Pilih solusi terbaik, lalu baca pembahasannya.",
   ] } },
   { match: is("/game/nutrition-plan"), roles: ["participant"], guide: { id: "lv5", title: "Level 5: My Nutrition Plan", steps: [
     "Pilih usia balita, lalu isi lima waktu makan dari sarapan sampai makan malam.",
@@ -111,12 +111,18 @@ const RULES: GuideRule[] = [
     "Pre-test hanya dikerjakan sekali. Setelah itu peta permainan terbuka.",
   ] } },
   { match: is("/assessment/post-test"), roles: ["participant"], guide: { id: "posttest", title: "Post-test", steps: [
-    "Post-test terbuka setelah kelima level selesai.",
+    "Post-test terbuka setelah kelima misi dimainkan 2 putaran dan sudah lewat 1 hari sejak putaran pertama selesai.",
     "Jawab semua soal. Nilainya dibandingkan dengan pre-test di halaman Hasil.",
   ] } },
   { match: is("/hasil"), roles: ["participant"], guide: { id: "result", title: "Hasil akhir", steps: [
     "Lihat Koin Nutri, lencana, dan perubahan nilai dari pre-test ke post-test.",
     "Unduh menu harian sebagai PDF untuk panduan di rumah.",
+  ] } },
+
+  { match: is("/profil"), roles: ["participant"], guide: { id: "profile", title: "Profil dan Kartu Peserta", steps: [
+    "Unduh atau foto Kartu Peserta. Kode dan QR di kartu dipakai untuk masuk lagi.",
+    "Scan QR dengan kamera HP untuk masuk tanpa mengetik kode.",
+    "Jika kartu tersebar, tekan Buat QR Baru. QR lama langsung tidak berlaku.",
   ] } },
 
   // Everyone

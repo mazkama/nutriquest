@@ -1,6 +1,6 @@
 # NutriQuest — Petualangan Piring Sehat
 
-NutriQuest adalah game edukasi gizi berbasis web (PWA) untuk ibu yang memiliki balita usia 1–5 tahun. Aplikasi ini mengadaptasi program PJBL "NutriQuest" ke bentuk digital. Ibu mengerjakan pre-test, memainkan lima level petualangan, mengerjakan post-test, lalu membawa pulang rencana menu harian dalam bentuk PDF. Fasilitator memantau progres dan mengisi penilaian keterampilan. Admin mengelola seluruh konten dan laporan.
+NutriQuest adalah game edukasi gizi berbasis web (PWA) untuk ibu yang memiliki balita usia 1–5 tahun. Aplikasi ini mengadaptasi program PJBL "NutriQuest" ke bentuk digital. Ibu mengerjakan pre-test, memainkan lima level petualangan, mengerjakan post-test, lalu membawa pulang rencana menu harian dalam bentuk PDF. Siapa pun bisa mendaftar sendiri dan langsung bermain. Admin memantau progres, mengisi penilaian keterampilan bila ada pendampingan, dan mengelola seluruh konten dan laporan.
 
 Seluruh antarmuka dan konten berbahasa Indonesia.
 
@@ -12,17 +12,16 @@ Seluruh antarmuka dan konten berbahasa Indonesia.
 
 | Peran | Cara masuk | Yang dilakukan |
 |---|---|---|
-| **Peserta (ibu)** | Kode peserta `NQ-XXXXXX` dari fasilitator, tanpa email dan kata sandi | Pre-test → 5 level game → post-test → halaman Hasil dan unduh menu PDF |
-| **Fasilitator** | Email dan kata sandi | Membuat kode peserta, memantau peserta binaan, mengisi penilaian keterampilan, mengekspor laporan |
-| **Admin** | Email dan kata sandi | Semua hal di atas, plus mengelola akun, konten game, materi, bahan pangan, porsi, bank soal, indikator, dan laporan |
+| **Peserta (ibu)** | Daftar sendiri (nama + usia balita), lalu masuk dengan kode `NQ-XXXXXX` atau scan QR di Kartu Peserta. Tanpa email dan kata sandi | Pre-test → rangkaian game (5 misi × 2 putaran) → post-test → halaman Hasil dan unduh menu PDF |
+| **Admin** | Email dan kata sandi | Memantau peserta, penilaian keterampilan, mengatur syarat post-test, mengelola akun, konten game, materi, bahan pangan, porsi, bank soal, indikator, dan laporan |
 
-Pendaftaran mandiri ditutup. Akun peserta dibuat fasilitator atau admin. Akun staf dibuat admin. Admin pertama dibuat dengan skrip (lihat [Akun admin pertama](#akun-admin-pertama)).
+Pendaftaran peserta terbuka di `/register`; admin juga bisa membuatkan kode. Peran fasilitator sudah tidak dipakai: akun lama tidak bisa masuk dan `/facilitator` dialihkan ke `/admin/monitor`. Akun admin dibuat admin lain, atau dengan skrip (lihat [Akun admin pertama](#akun-admin-pertama)).
 
 Alur peserta dikunci berurutan:
 
 1. **Pre-test** wajib dikerjakan sebelum game, dan hanya bisa dikerjakan sekali.
-2. **Level 1–5** terbuka satu per satu. Level yang sudah selesai boleh diulang sebagai latihan; poin hanya diberikan pada penyelesaian pertama.
-3. **Post-test** baru terbuka setelah pre-test dan kelima level selesai, dan juga hanya sekali.
+2. **Rangkaian game**: misi 1–5 terbuka satu per satu dan dimainkan **2 putaran** (setiap misi lulus dua kali). Poin hanya diberikan pada penyelesaian pertama.
+3. **Post-test** terbuka setelah pre-test, 2 putaran, dan **24 jam** sejak putaran pertama selesai. Hanya sekali. Angka 2 dan 24 bisa diubah admin di Konfigurasi.
 4. **Hasil akhir** (`/hasil`) menampilkan Koin Nutri, lencana, perubahan nilai, dan tombol unduh menu PDF.
 
 ### Lima level
@@ -73,7 +72,7 @@ node scripts/create-admin.mjs admin@contoh.id "Nama Admin"   # sekali saja, memb
 npm run dev
 ```
 
-Buka http://localhost:3000, lalu masuk lewat tab **Fasilitator/Admin**.
+Buka http://localhost:3000. Peserta: tekan **Daftar**. Admin: masuk lewat tab **Admin**.
 
 Database dibuat otomatis di `.data/nutriquest.sqlite` saat aplikasi pertama kali berjalan. Skema diambil dari `sqlite/schema.sql`, dan konten awal (level, soal, materi, bahan pangan, semuanya berlabel DRAFT) diisi otomatis sekali.
 
@@ -82,7 +81,7 @@ Database dibuat otomatis di `.data/nutriquest.sqlite` saat aplikasi pertama kali
 ### Akun admin pertama
 
 ```bash
-node scripts/create-admin.mjs <email> "<Nama Lengkap>" [admin|facilitator]
+node scripts/create-admin.mjs <email> "<Nama Lengkap>"
 ```
 
 - Kata sandi ditanyakan (tidak tampil di layar), minimal 8 karakter. Untuk otomasi, isi lewat variabel `NUTRIQUEST_ADMIN_PASSWORD`.
@@ -132,7 +131,7 @@ Langkah lengkap, checklist keamanan, dan cara backup: **[`docs/DEPLOYMENT.md`](d
 
 ```text
 sqlite/schema.sql          Skema database (dibuat otomatis saat start)
-scripts/create-admin.mjs   Membuat atau memulihkan akun admin/fasilitator
+scripts/create-admin.mjs   Membuat atau memulihkan akun admin
 src/app/                   Halaman (App Router) dan route API
 src/features/              Logika per fitur: auth, game, assessment, education, admin
 src/components/            Komponen UI, layout (PlayerShell, StaffShell), bantuan (Tip, QuickGuide)
@@ -147,7 +146,7 @@ docs/                      Dokumentasi
 ## Dokumentasi
 
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md): deploy, keamanan, backup
-- [`docs/PANDUAN_PENGGUNAAN.md`](docs/PANDUAN_PENGGUNAAN.md): panduan untuk admin, fasilitator, dan peserta
+- [`docs/PANDUAN_PENGGUNAAN.md`](docs/PANDUAN_PENGGUNAAN.md): panduan untuk admin dan peserta
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): arsitektur dan peta rute
 - [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md): tabel dan aturan data
 - [`docs/PROJECT_REQUIREMENTS.md`](docs/PROJECT_REQUIREMENTS.md): kebutuhan dan hal yang masih menunggu pemilik proyek

@@ -4,7 +4,8 @@ import type { AuthenticatedContext } from "@/lib/auth/session";
 import type { MealPlan, MealPlanItem, SkillAssessmentRecord, StaffParticipantSummary } from "@/types";
 
 export function participantReports(actor: AuthenticatedContext, id?: string) {
-  if (actor.role === "participant") return [];
+  // Only admins see participant reports (the facilitator role was retired).
+  if (actor.role !== "admin") return [];
   return all<StaffParticipantSummary>(`
     SELECT p.id, u.id AS profileId, u.full_name AS fullName, p.participant_code AS participantCode,
       p.toddler_age_group AS toddlerAgeGroup,
@@ -16,8 +17,7 @@ export function participantReports(actor: AuthenticatedContext, id?: string) {
         ORDER BY completed_at, rowid LIMIT 1) AS postTestScore
     FROM participants p JOIN profiles u ON u.id=p.profile_id
     WHERE u.role='participant' AND (? IS NULL OR p.id=?)
-      AND (?='admin' OR EXISTS (SELECT 1 FROM facilitator_participants f WHERE f.participant_id=p.id AND f.facilitator_id=?))
-    ORDER BY u.full_name, p.id`, id ?? null, id ?? null, actor.role, actor.userId);
+    ORDER BY u.full_name, p.id`, id ?? null, id ?? null);
 }
 
 export function mealPlans(participantId: string): MealPlan[] {

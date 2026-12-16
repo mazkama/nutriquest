@@ -9,6 +9,7 @@ import {
   evaluatePlateComposition,
   evaluateQuizAnswers,
 } from "../engine.ts";
+import { computePostTestGate } from "../flow-rules.ts";
 import type { FoodCategory, FoodItem, GameLevel, MealTime, PlateEvaluationRule } from "../../../types/index.ts";
 
 const SAMPLE_FOODS: FoodItem[] = [
@@ -241,4 +242,26 @@ test("evaluateDailyMenu: partial meals, staple-only snack, unknown foods ignored
   assert.equal(result.passed, false);
   assert.match(result.meals[0]!.feedback, /sayur, buah/);
   assert.equal(result.tips.length, 1); // same protein side three times
+});
+
+test("computePostTestGate: needs both rounds and the waiting time", () => {
+  const settings = { minRounds: 2, delayHours: 24 };
+  const done = "2026-12-15T08:00:00.000Z";
+  // Round 1 finished, round 2 half way: not open, shows round 2 progress.
+  const mid = computePostTestGate([2, 2, 1, 1, 1], done, settings, new Date("2026-12-17T08:00:00Z"));
+  assert.equal(mid.rounds, 1);
+  assert.equal(mid.currentRound, 2);
+  assert.equal(mid.currentRoundDone, 2);
+  assert.equal(mid.open, false);
+  assert.equal(mid.waitMet, true);
+  // Two rounds but only 23 hours later: still closed until opensAt.
+  const early = computePostTestGate([2, 2, 2, 2, 3], done, settings, new Date("2026-12-16T07:00:00Z"));
+  assert.equal(early.roundsMet, true);
+  assert.equal(early.opensAt, "2026-12-16T08:00:00.000Z");
+  assert.equal(early.open, false);
+  // Both met.
+  assert.equal(computePostTestGate([2, 2, 2, 2, 2], done, settings, new Date("2026-12-16T08:00:00Z")).open, true);
+  // Nothing played yet: no opening time, round 1 in progress.
+  const fresh = computePostTestGate([0, 0, 0, 0, 0], null, settings);
+  assert.deepEqual([fresh.opensAt, fresh.currentRound, fresh.currentRoundDone, fresh.open], [null, 1, 0, false]);
 });

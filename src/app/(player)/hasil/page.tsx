@@ -34,13 +34,13 @@ export default function ResultPage() {
         description="Ringkasan nilai, lencana, dan menu harian muncul setelah seluruh tahapan selesai."
         steps={[
           { label: "Pre-test", detail: "ukur pemahaman awal", done: Boolean(preTest) },
-          { label: "Lima level petualangan", detail: `${completed} dari ${levels.length} level selesai`, done: levelsDone },
+          { label: "Rangkaian game", detail: `${completed} dari ${levels.length} misi selesai di putaran pertama`, done: levelsDone },
           { label: "Post-test", detail: "ukur pemahaman akhir", done: false },
         ]}
         action={!preTest
           ? { href: "/assessment/pre-test", label: "Kerjakan Pre-Test" }
           : levelsDone
-            ? { href: "/assessment/post-test", label: "Kerjakan Post-Test" }
+            ? { href: "/assessment/post-test", label: "Cek Syarat Post-Test" }
             : { href: "/game", label: "Lanjutkan Peta Game" }}
       />
     );

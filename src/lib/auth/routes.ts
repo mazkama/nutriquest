@@ -4,7 +4,7 @@ export const SESSION_COOKIE = "nutriquest-session";
 
 export const ROLE_HOME: Record<UserRole, string> = {
   participant: "/dashboard",
-  facilitator: "/facilitator",
+  facilitator: "/login", // retired role: its sessions are refused
   admin: "/admin",
 };
 
@@ -18,12 +18,12 @@ function matches(path: string, prefix: string) {
 
 export function allowedRolesFor(path: string): UserRole[] | null {
   if (matches(path, "/admin")) return ["admin"];
-  if (matches(path, "/facilitator") || matches(path, "/assessment/skills")) {
-    return ["facilitator", "admin"];
+  if (matches(path, "/assessment/skills")) return ["admin"];
+  if (matches(path, "/game") || matches(path, "/assessment") || matches(path, "/hasil") || matches(path, "/profil")) {
+    return ["participant"];
   }
-  if (matches(path, "/game") || matches(path, "/assessment") || matches(path, "/hasil")) return ["participant"];
   if (matches(path, "/dashboard") || matches(path, "/education") || path === "/reset-password") {
-    return ["participant", "facilitator", "admin"];
+    return ["participant", "admin"];
   }
   return null;
 }

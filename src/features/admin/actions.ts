@@ -11,10 +11,12 @@ import { ensureCatalogSeeded } from "@/lib/db/seed";
 import { passwordHash } from "@/lib/auth/password";
 import { mealPlans, participantReports, skillRecords } from "@/lib/db/participants";
 import {
-  assignFacilitatorSchema, createStaffAccountSchema, deleteContentSchema, setPasswordSchema, updateLevelConfigSchema, updateUserRoleSchema, upsertArticleSchema,
+  createStaffAccountSchema, flowSettingsSchema, deleteContentSchema, setPasswordSchema, updateLevelConfigSchema, updateUserRoleSchema, upsertArticleSchema,
   upsertAssessmentQuestionSchema, upsertFoodItemSchema, upsertGameQuestionSchema,
   upsertPlateRuleSchema, upsertPortionSchema, upsertSkillIndicatorSchema,
 } from "@/lib/validations/admin";
+import { newCode } from "@/lib/auth/participant-account";
+import { saveFlowSettings } from "@/lib/db/settings";
 import type { UserRole } from "@/types";
 
 async function adminSession() {
@@ -81,24 +83,12 @@ export async function updateUserRoleAction(input: unknown) {
     write("DELETE FROM password_resets WHERE profile_id=?", profileId);
     write(`DELETE FROM facilitator_participants WHERE facilitator_id=? OR
       participant_id IN (SELECT id FROM participants WHERE profile_id=?)`, profileId, profileId);
-    if (role === "participant") {
-      write("INSERT INTO participants VALUES (?, ?, ?, NULL) ON CONFLICT(profile_id) DO NOTHING",
-        randomUUID(), profileId, "NQ-" + randomUUID().slice(0, 8).toUpperCase());
+    if (role === "participant" && !one("SELECT 1 FROM participants WHERE profile_id=?", profileId)) {
+      // Same NQ-XXXXXX format as sign-up, so the account can actually log in with its code.
+      let code = newCode();
+      while (one("SELECT 1 FROM participants WHERE participant_code=?", code)) code = newCode();
+      write("INSERT INTO participants VALUES (?, ?, ?, NULL)", randomUUID(), profileId, code);
     }
-  });
-}
-
-export async function assignFacilitatorParticipantAction(input: unknown) {
-  if (!await adminSession()) return failure();
-  const parsed = assignFacilitatorSchema.safeParse(input);
-  if (!parsed.success) return failure("Pilih fasilitator dan peserta.");
-  const { facilitatorId, participantId } = parsed.data;
-  return save(() => {
-    const result = write(`INSERT INTO facilitator_participants
-      SELECT f.id, p.id FROM profiles f, participants p JOIN profiles u ON u.id=p.profile_id
-      WHERE f.id=? AND f.role='facilitator' AND p.id=? AND u.role='participant'
-      ON CONFLICT DO UPDATE SET participant_id=excluded.participant_id`, facilitatorId, participantId);
-    if (!result.changes) throw new Error("Penugasan tidak valid.");
   });
 }
 
@@ -364,4 +354,12 @@ export async function deleteUserAction(profileId: unknown) {
   } catch {
     return failure("Akun ini sudah pernah menilai keterampilan peserta, jadi tidak bisa dihapus. Ubah perannya saja bila perlu.");
   }
+}
+
+export async function saveFlowSettingsAction(input: unknown) {
+  if (!await adminSession()) return failure();
+  const parsed = flowSettingsSchema.safeParse(input);
+  if (!parsed.success) return failure(parsed.error.issues[0]!.message);
+  saveFlowSettings(parsed.data);
+  return success(parsed.data, "Syarat post-test disimpan. Berlaku langsung untuk semua peserta.");
 }

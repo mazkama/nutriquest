@@ -296,8 +296,8 @@ function IndicatorEditor({ indicator, saved }: { indicator?: SkillIndicator; sav
   }
   return <form className={formStyle} onSubmit={submit}>
     {feedback}
-    <FieldLabel label="Nama indikator" help="Keterampilan yang diamati fasilitator, misalnya menyusun piring seimbang."><Input name="name" defaultValue={indicator?.indicatorName} required /></FieldLabel>
-    <FieldLabel label="Deskripsi" help="Kriteria yang membantu fasilitator memberi skor."><Textarea name="description" defaultValue={indicator?.description} required /></FieldLabel>
+    <FieldLabel label="Nama indikator" help="Keterampilan yang diamati saat pendampingan, misalnya menyusun piring seimbang."><Input name="name" defaultValue={indicator?.indicatorName} required /></FieldLabel>
+    <FieldLabel label="Deskripsi" help="Kriteria yang membantu penilai memberi skor."><Textarea name="description" defaultValue={indicator?.description} required /></FieldLabel>
     <FieldLabel label="Skor maksimum" help="Jumlah tingkat skala, misalnya 4 untuk skala 1 sampai 4."><Input name="max" type="number" min="2" max="10" defaultValue={indicator?.maxScale ?? 4} required /></FieldLabel>
     <FieldLabel label="Label skala, satu per baris" help="Jumlah baris harus sama dengan skor maksimum. Kosongkan untuk label otomatis."><Textarea name="labels" defaultValue={indicator?.scaleLabels.join("\n")} /></FieldLabel>
     <label className="flex gap-2 text-sm font-bold"><input name="active" type="checkbox" defaultChecked={indicator?.isActive !== false} />Indikator aktif</label>
@@ -329,7 +329,7 @@ export function AdminAssessmentPanel({ catalog }: { catalog: Catalog }) {
       }} />
     </ContentManager>
     <ContentManager title="Indikator keterampilan" addLabel="Tambah indikator" deleteKind="indicator"
-      help="Checklist observasi yang diisi fasilitator di halaman Nilai Keterampilan."
+      help="Checklist observasi yang diisi admin di halaman Nilai Keterampilan."
       items={indicators} getId={(item) => item.id} getTitle={(item) => item.indicatorName}
       getMeta={(item) => `Skala 1–${item.maxScale}`}
       getStatus={(item) => item.isActive === false ? { label: "Nonaktif", tone: "muted" } : null}

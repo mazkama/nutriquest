@@ -5,6 +5,11 @@
 **Bahasa:** seluruh antarmuka dan konten berbahasa Indonesia
 **Acuan:** *NutriQuest Development Brief* (acuan utama versi web) dan *Proposal PJBL* (terutama Bab III dan Lampiran 2)
 
+> **Perubahan Desember 2026 (permintaan klien), menggantikan bagian di bawah yang bertentangan:**
+> - **Akses terbuka.** Peserta mendaftar sendiri (nama + usia balita), langsung mendapat kode `NQ-XXXXXX` dan Kartu Peserta ber-QR untuk masuk lagi. Admin tetap bisa membuatkan kode.
+> - **Peran fasilitator dihapus.** Pemantauan peserta dan penilaian keterampilan dipindah ke admin.
+> - **Alur 3 tahap:** pre-test → rangkaian game → post-test. Post-test terbuka setelah kelima misi dimainkan **2 putaran** dan **24 jam** sejak putaran pertama selesai (kedua angka bisa diubah admin).
+
 ---
 
 ## 1. Tujuan

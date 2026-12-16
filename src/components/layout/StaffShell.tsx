@@ -23,16 +23,10 @@ const ADMIN_NAV: NavItem[] = [
   { href: "/admin/games", label: "Game & Aturan", icon: Gamepad2, group: "Konten", hint: "Atur lima misi, aturan piring, profil balita, dan kartu tantangan." },
   { href: "/admin/education", label: "Materi & Pangan", icon: BookOpen, group: "Konten", hint: "Tambah, ubah, atau hapus artikel, bahan pangan, dan panduan porsi." },
   { href: "/admin/assessments", label: "Instrumen Asesmen", icon: ClipboardList, group: "Konten", hint: "Bank soal pre-test dan post-test, serta indikator keterampilan." },
-  { href: "/facilitator", label: "Portal Fasilitator", icon: Users, group: "Pendampingan", hint: "Buat kode peserta dan pantau peserta saat sesi." },
+  { href: "/admin/monitor", label: "Pantau Peserta", icon: Users, group: "Pendampingan", hint: "Progres tiap peserta, detail, dan laporan." },
   { href: "/assessment/skills", label: "Nilai Keterampilan", icon: CheckSquare, group: "Pendampingan", hint: "Isi checklist observasi keterampilan ibu." },
   { href: "/education", label: "Lihat Materi", icon: BookOpen, group: "Pendampingan", hint: "Lihat materi edukasi seperti yang tampil untuk peserta." },
   { href: "/admin/settings", label: "Konfigurasi", icon: Settings, group: "Sistem", hint: "Informasi konfigurasi dan keamanan aplikasi." },
-];
-
-const FACILITATOR_NAV: NavItem[] = [
-  { href: "/facilitator", label: "Peserta", icon: Users, group: "Pendampingan", hint: "Buat kode peserta, pantau progres, dan unduh laporan." },
-  { href: "/assessment/skills", label: "Keterampilan", icon: CheckSquare, group: "Pendampingan", hint: "Isi checklist observasi keterampilan ibu." },
-  { href: "/education", label: "Materi", icon: BookOpen, group: "Pendampingan", hint: "Lihat materi edukasi gizi balita." },
 ];
 
 /** Number of items shown directly in the mobile bottom bar; the rest go into "Lainnya". */
@@ -46,7 +40,7 @@ function isActive(pathname: string, href: string) {
 export function StaffShell({ profile, children }: { profile: UserProfile; children: React.ReactNode }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = React.useState(false);
-  const nav = profile.role === "admin" ? ADMIN_NAV : FACILITATOR_NAV;
+  const nav = ADMIN_NAV;
   const groups = [...new Set(nav.map((item) => item.group))];
   const overflow = nav.length > MOBILE_SLOTS + 1;
   const primary = overflow ? nav.slice(0, MOBILE_SLOTS) : nav;

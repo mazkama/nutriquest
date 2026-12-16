@@ -38,7 +38,7 @@ export const getServerAuthContext = cache(async function getServerAuthContext():
   }>(`SELECT p.id, p.email, p.full_name, p.role, u.id AS participant_id, u.participant_code, u.toddler_age_group
       FROM sessions s JOIN profiles p ON p.id = s.profile_id
       LEFT JOIN participants u ON u.profile_id = p.id AND p.role = 'participant'
-      WHERE s.token_hash = ? AND s.expires_at > ?`, digestToken(token), Date.now());
+      WHERE s.token_hash = ? AND s.expires_at > ? AND p.role <> 'facilitator'`, digestToken(token), Date.now());
   if (!result) return null;
 
   return {
