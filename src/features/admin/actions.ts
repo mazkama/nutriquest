@@ -11,11 +11,12 @@ import { ensureCatalogSeeded } from "@/lib/db/seed";
 import { passwordHash } from "@/lib/auth/password";
 import { mealPlans, participantReports, skillRecords } from "@/lib/db/participants";
 import {
-  createStaffAccountSchema, flowSettingsSchema, deleteContentSchema, setPasswordSchema, updateLevelConfigSchema, updateUserRoleSchema, upsertArticleSchema,
+  createStaffAccountSchema, flowSettingsSchema, importAssessmentQuestionsSchema, deleteContentSchema, setPasswordSchema, updateLevelConfigSchema, updateUserRoleSchema, upsertArticleSchema,
   upsertAssessmentQuestionSchema, upsertFoodItemSchema, upsertGameQuestionSchema,
   upsertPlateRuleSchema, upsertPortionSchema, upsertSkillIndicatorSchema,
 } from "@/lib/validations/admin";
 import { newCode } from "@/lib/auth/participant-account";
+import { questionKey } from "@/lib/assessment/import";
 import { saveFlowSettings } from "@/lib/db/settings";
 import type { UserRole } from "@/types";
 
@@ -162,6 +163,31 @@ export async function upsertAssessmentQuestionAction(input: unknown) {
       points=excluded.points, is_active=excluded.is_active`, id, row.assessmentType, row.questionText, row.points, Number(row.isActive));
     saveOptions("assessment", id, row.options);
     return getKnowledgeBank().find((question) => question.id === id)!;
+  });
+}
+
+/** Saves many new assessment questions at once; all or nothing. Duplicates of existing questions are rejected. */
+export async function importAssessmentQuestionsAction(input: unknown) {
+  if (!await adminSession()) return failure();
+  const parsed = importAssessmentQuestionsSchema.safeParse(input);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0]!;
+    const index = issue.path[1];
+    return failure(typeof index === "number" ? `Soal ke-${index + 1}: ${issue.message}` : issue.message);
+  }
+  return save(() => {
+    const existing = new Set(all<{ question_text: string }>("SELECT question_text FROM assessment_questions")
+      .map((row) => questionKey(row.question_text)));
+    for (const row of parsed.data.questions) {
+      const key = questionKey(row.questionText);
+      if (existing.has(key)) throw new UserError(`Soal sudah ada: "${row.questionText.slice(0, 60)}". Tidak ada yang disimpan.`);
+      existing.add(key);
+      const id = randomUUID();
+      write(`INSERT INTO assessment_questions VALUES (?, ?, ?, (SELECT coalesce(max(order_number),0)+1 FROM assessment_questions), ?, 1)`,
+        id, row.assessmentType, row.questionText, row.points);
+      saveOptions("assessment", id, row.options);
+    }
+    return { count: parsed.data.questions.length, questions: getKnowledgeBank() };
   });
 }
 

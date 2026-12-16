@@ -68,7 +68,7 @@ Menu ada di sidebar (desktop) atau bottom nav + **Lainnya** (HP).
 | **Laporan** | Tabel semua peserta dengan pencarian dan filter usia, ekspor PDF, Excel, dan CSV |
 | **Game & Aturan** | Judul, deskripsi, dan ambang lulus lima misi; aturan Build My Plate; skenario Level 1 dan Level 4 |
 | **Materi & Pangan** | Artikel edukasi, bahan pangan (dengan gambar), dan panduan porsi per usia |
-| **Instrumen Asesmen** | Bank soal pre-test/post-test dan indikator keterampilan |
+| **Instrumen Asesmen** | Bank soal pre-test/post-test (tambah satu per satu atau impor dari Excel) dan indikator keterampilan |
 | **Pantau Peserta** | Progres tiap peserta, detail (menu dan riwayat), ekspor laporan |
 | **Nilai Keterampilan** | Checklist observasi keterampilan, untuk sesi dengan pendampingan langsung |
 | **Konfigurasi** | **Syarat post-test** (jumlah putaran, jeda jam) dan informasi keamanan |
@@ -92,6 +92,13 @@ Menu ada di sidebar (desktop) atau bottom nav + **Lainnya** (HP).
 - Menghapus peserta juga menghapus seluruh nilai dan menunya. **Ekspor laporan dulu.**
 - Mengubah peran atau kata sandi mengeluarkan akun itu dari semua perangkat.
 - Pendaftaran dibatasi 5 akun per jam per jaringan, dan percobaan masuk 10 kali per 10 menit, untuk mencegah penyalahgunaan.
+
+**Menambah banyak soal sekaligus (Impor dari Excel)**
+1. Buka **Instrumen Asesmen**, klik **Unduh template**.
+2. Isi sheet **Soal**, satu soal per baris: pertanyaan, jenis (`keduanya`, `pre`, atau `post`; kosong = keduanya), bobot 1-100 (kosong = 10), Pilihan A-F (minimal 2), dan huruf jawaban benar. Contoh ada di sheet **Petunjuk**.
+3. Klik **Impor dari Excel** dan pilih file (.xlsx atau .csv, maksimal 200 soal).
+4. Periksa pratinjau. Baris bermasalah ditampilkan beserta alasannya dan tidak ikut disimpan. Soal yang sudah ada di bank soal ditolak.
+5. Klik **Simpan**. Soal langsung aktif dan bisa diedit satu per satu seperti biasa.
 
 **Saran sebelum penelitian dimulai**
 - Ganti semua konten bertanda `[DRAFT]` dengan materi resmi yang sudah divalidasi pembimbing.

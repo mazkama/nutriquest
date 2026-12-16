@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/game/__tests__/engine.test.ts src/lib/assessment/__tests__/engine.test.ts src/lib/validations/__tests__/admin.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/game/__tests__/engine.test.ts src/lib/assessment/__tests__/engine.test.ts src/lib/assessment/__tests__/import.test.ts src/lib/validations/__tests__/admin.test.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

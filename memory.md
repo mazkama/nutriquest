@@ -188,6 +188,15 @@ Sisa sebelum rilis: pemilik uji coba manual; isi NUTRIQUEST_APP_URL di server; g
 - Job `deploy-staging` di `.github/workflows/ci-cd.yml` memakai GitHub environment `staging` (secret SSH sama, dibatasi ke branch `staging`).
 - Persiapan server uji coba (sekali): Cloudflare hostname, folder + `.env.production.local`, checkout `/www/wwwroot/nutriquest-uji`, admin pertama. Panduan server tidak disimpan di repo.
 - [x] Push `feature/open-access` + `staging` (15 Des 2026)
-- [x] Server uji coba `uji.nutriquest.my.id` jalan memakai salinan DB produksi; klien setuju (16 Des 2026)
-- [ ] PR `feature/open-access` -> `main` (langsung, tanpa lewat staging karena CI staging belum disiapkan); merge oleh pemilik = auto deploy produksi
+- [x] Server uji coba `uji.nutriquest.my.id` jalan; klien setuju (16 Des 2026). Belum dipastikan apakah DB uji coba sudah salinan produksi.
+- [x] PR #6 `feature/open-access` -> `main` di-merge, deploy produksi sukses (16 Des 2026, commit 70435cd)
 - [ ] Setelah rilis: cek NUTRIQUEST_APP_URL produksi, ganti password admin bawaan, tag `v1.1.0`
+
+
+## Impor soal pre-test/post-test dari Excel (16 Des 2026, branch `feature/import-soal-excel`)
+- [x] Parser murni `src/lib/assessment/import.ts` (kolom: Pertanyaan, Jenis, Bobot, Pilihan A-F, Jawaban Benar) + test `import.test.ts`
+- [x] Server action `importAssessmentQuestionsAction` (validasi ulang zod, semua atau tidak sama sekali, tolak soal yang sudah ada)
+- [x] Kartu "Impor soal dari Excel" di Instrumen Asesmen: Unduh template, Impor dari Excel (.xlsx/.csv, maks 2 MB, maks 200 soal), pratinjau + baris bermasalah, Simpan / Batal
+- [x] Uji UI (salinan DB, port 3100): template terunduh, 3 soal valid + 1 baris salah terdeteksi, tersimpan benar di DB, impor ulang -> semua ditolak sebagai duplikat, overflow HP 0, konsol bersih. npm test 23 lulus, tsc + lint bersih.
+- [ ] Pemilik coba di lokal -> push branch -> PR ke `main`
+Catatan: file dibaca di browser admin (library `xlsx` 0.18.5 punya celah keamanan yang diketahui saat membaca file tak tepercaya; risikonya kecil karena hanya admin yang mengunggah dan server hanya menerima JSON tervalidasi).

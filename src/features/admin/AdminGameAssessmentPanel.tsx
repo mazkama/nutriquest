@@ -14,6 +14,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { FeedbackBanner } from "@/components/ui/toast-banner";
 import { FieldLabel, HelpTip } from "@/components/help/Tip";
 import { ContentManager } from "@/features/admin/ContentManager";
+import { AssessmentImport } from "@/features/admin/AssessmentImport";
 
 type Catalog = NonNullable<Awaited<ReturnType<typeof getAdminCatalogAction>>["data"]>;
 type Message = { ok: boolean; message: string };
@@ -313,6 +314,7 @@ export function AdminAssessmentPanel({ catalog }: { catalog: Catalog }) {
   const typeLabel = { both: "Pre & Post", pre_test: "Pre-Test", post_test: "Post-Test" } as const;
 
   return <div className="space-y-5">
+    <AssessmentImport existing={questions} imported={setQuestions} />
     <ContentManager title="Bank soal pre-test dan post-test" addLabel="Tambah soal" deleteKind="assessment_question"
       help="Soal pilihan ganda untuk mengukur pengetahuan ibu sebelum dan sesudah bermain."
       items={questions} getId={(item) => item.id} getTitle={(item) => item.questionText}
