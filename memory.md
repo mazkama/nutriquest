@@ -187,4 +187,7 @@ Sisa sebelum rilis: pemilik uji coba manual; isi NUTRIQUEST_APP_URL di server; g
 - Klien setuju -> PR `staging` -> `main` -> auto deploy produksi `nutriquest.my.id` (port 2613). Beri tag versi (`v1.1.0`, dst.) setelah rilis.
 - Job `deploy-staging` di `.github/workflows/ci-cd.yml` memakai GitHub environment `staging` (secret SSH sama, dibatasi ke branch `staging`).
 - Persiapan server uji coba (sekali): Cloudflare hostname, folder + `.env.production.local`, checkout `/www/wwwroot/nutriquest-uji`, admin pertama. Panduan server tidak disimpan di repo.
-- [ ] Push `feature/open-access` + `staging`, setup server uji coba, PR ke staging (menunggu izin pemilik)
+- [x] Push `feature/open-access` + `staging` (15 Des 2026)
+- [x] Server uji coba `uji.nutriquest.my.id` jalan memakai salinan DB produksi; klien setuju (16 Des 2026)
+- [ ] PR `feature/open-access` -> `main` (langsung, tanpa lewat staging karena CI staging belum disiapkan); merge oleh pemilik = auto deploy produksi
+- [ ] Setelah rilis: cek NUTRIQUEST_APP_URL produksi, ganti password admin bawaan, tag `v1.1.0`
