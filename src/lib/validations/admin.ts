@@ -131,6 +131,12 @@ export const upsertAssessmentQuestionSchema = z.object({
     }),
 });
 
+export const importAssessmentQuestionsSchema = z.object({
+  questions: z.array(upsertAssessmentQuestionSchema.omit({ id: true, isActive: true }))
+    .min(1, "Tidak ada soal untuk diimpor")
+    .max(200, "Maksimal 200 soal sekali impor"),
+});
+
 export const upsertSkillIndicatorSchema = z.object({
   id: z.string().optional(),
   indicatorName: z.string().trim().min(5, "Nama indikator minimal 5 karakter"),

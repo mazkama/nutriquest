@@ -48,6 +48,7 @@ const RULES: GuideRule[] = [
   { match: is("/admin/assessments"), roles: ["admin"], guide: { id: "admin-assessments", title: "Instrumen asesmen", steps: [
     "Bank soal dipakai untuk pre-test dan post-test. Pilih jenis Pre-Test, Post-Test, atau keduanya.",
     "Tandai satu jawaban benar untuk setiap soal. Bobot menentukan kontribusi soal ke nilai.",
+    "Banyak soal sekaligus: Unduh template, isi di Excel, lalu Impor dari Excel. Periksa pratinjau sebelum Simpan.",
     "Indikator keterampilan adalah checklist yang diisi admin saat observasi pendampingan.",
     "Hindari mengubah soal setelah sesi berjalan agar nilai pre-test dan post-test tetap sebanding.",
   ] } },
